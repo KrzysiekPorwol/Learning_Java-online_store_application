@@ -7,6 +7,8 @@ import java.math.BigDecimal;
 @Getter
 public abstract class Product {
 
+  private final static int MIN_LENGTH_NAME = 3;
+
   private Long id;
   private final ProductType productType;
   private String name;
@@ -14,8 +16,11 @@ public abstract class Product {
   private int availableItems;
 
   protected Product(String name, BigDecimal basePrice, int availableItems, ProductType productType) {
-    if (name == null || name.isBlank()) {
-      throw new IllegalArgumentException("name cannot be blank");
+    if (name == null) {
+      throw new IllegalArgumentException("name cannot be null");
+    }
+    if (name.strip().length() < MIN_LENGTH_NAME) {
+      throw new IllegalArgumentException("name cannot be shorter than " + MIN_LENGTH_NAME);
     }
     if (basePrice == null || basePrice.signum() <= 0) {
       throw new IllegalArgumentException("basePrice must be greater than 0");
@@ -23,7 +28,7 @@ public abstract class Product {
     if (availableItems < 0) {
       throw new IllegalArgumentException("availableItems cannot be negative");
     }
-    this.name = name;
+    this.name = name.strip();
     this.basePrice = basePrice;
     this.availableItems = availableItems;
     this.productType = productType;
