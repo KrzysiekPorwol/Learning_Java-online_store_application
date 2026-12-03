@@ -1,0 +1,2 @@
+# Learning_Java-online_store_application
+Celem projektu jest stworzenie kompletnego systemu sklepu internetowego w języku Java. System powinien umożliwiać zarządzanie produktami, obsługę zamówień, interakcję z klientem, oraz umożliwiać prostą konfigurację i rozwinięcie o dodatkowe funkcje w przyszłości.
