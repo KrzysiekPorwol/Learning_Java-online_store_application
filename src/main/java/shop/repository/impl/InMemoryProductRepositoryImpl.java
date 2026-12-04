@@ -1,0 +1,46 @@
+package shop.repository.impl;
+
+import shop.domain.Product;
+import shop.exception.ProductNotFoundException;
+import shop.repository.ProductRepository;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+
+public class InMemoryProductRepositoryImpl implements ProductRepository {
+
+  private final Map<Long, Product> products = new HashMap<>();
+  private Long nextId = 1L;
+
+  @Override
+  public void addProduct(Product product) {
+    if (product == null) {
+      throw new IllegalArgumentException("product cannot be null");
+    }
+    if (product.getId() == null) {
+      product.assignId(nextId++);
+    }
+    products.put(product.getId(), product);
+  }
+
+  @Override
+  public void removeProduct(Long id) {
+    if (products.get(id) != null) {
+      products.remove(id);
+    } else {
+      throw new ProductNotFoundException(id);
+    }
+  }
+
+  @Override
+  public List<Product> findAll() {
+    return List.copyOf(products.values());
+  }
+
+  @Override
+  public Optional<Product> findById(Long id) {
+    return Optional.ofNullable(products.get(id));
+  }
+}

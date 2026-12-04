@@ -65,6 +65,15 @@ class ProductTest {
         () -> Laptop.of(shortName, new BigDecimal("10"), 1));
   }
 
+  @ParameterizedTest(name = "name: ''{0}'' - is too short")
+  @ValueSource(strings = {"TV", "  TV  "})
+  void shouldThrowWhenNewNameIsTooShort(String shortName) {
+    Product laptop = Laptop.of("Good name", new BigDecimal("10"), 1);
+
+    assertThrows(IllegalArgumentException.class,
+        () -> laptop.changeName(shortName));
+  }
+
   @Test
   void shouldAcceptNameWithMinimumLength() {
     Product product = Laptop.of("Mac", new BigDecimal("10"), 1);
