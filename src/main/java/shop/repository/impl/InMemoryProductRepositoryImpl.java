@@ -15,7 +15,7 @@ public class InMemoryProductRepositoryImpl implements ProductRepository {
   private Long nextId = 1L;
 
   @Override
-  public void addProduct(Product product) {
+  public void save(Product product) {
     if (product == null) {
       throw new IllegalArgumentException("product cannot be null");
     }
@@ -26,7 +26,7 @@ public class InMemoryProductRepositoryImpl implements ProductRepository {
   }
 
   @Override
-  public void removeProduct(Long id) {
+  public void delete(Long id) {
     if (products.get(id) != null) {
       products.remove(id);
     } else {

@@ -7,9 +7,9 @@ import java.util.Optional;
 
 public interface ProductRepository {
 
-  void addProduct(Product product);
+  void save(Product product);
 
-  void removeProduct(Long id);
+  void delete(Long id);
 
   List<Product> findAll();
 
