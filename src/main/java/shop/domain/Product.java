@@ -41,6 +41,10 @@ public abstract class Product {
     this.basePrice = Validator.requireGreaterThan(newPrice, BigDecimal.ZERO, "Base Price");
   }
 
+  public void changeAvailableItems(int value) {
+    this.availableItems = Validator.requireAtLeast(value, 0, "Available items");
+  }
+
   private static String validateName(String name) {
     Validator.requireMinLength(name, MIN_LENGTH_NAME, "name");
     return name.strip();

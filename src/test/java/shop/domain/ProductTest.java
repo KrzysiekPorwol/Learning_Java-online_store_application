@@ -38,7 +38,7 @@ class ProductTest {
   }
 
   @ParameterizedTest(name = "blank name: ''{0}'' - is rejected")
-  @ValueSource(strings = {"    ", ""} )
+  @ValueSource(strings = {"    ", ""})
   void shouldThrowWhenNameIsBlank(String invalidName) {
     assertThrows(IllegalArgumentException.class,
         () -> Laptop.of(invalidName, new BigDecimal("10"), 1));
@@ -57,6 +57,25 @@ class ProductTest {
     assertThrows(IllegalArgumentException.class,
         () -> Laptop.of("Laptop", new BigDecimal(invalidPrice), 1));
   }
+
+  @ParameterizedTest(name = "base price: {0} - is rejected")
+  @ValueSource(strings = {"0", "-0.01", "-100"})
+  void shouldThrowWhenNewBasePriceIsNotPositive(String invalidPrice) {
+    Product laptop = Laptop.of("Good name", new BigDecimal("100"), 1);
+
+    assertThrows(IllegalArgumentException.class,
+        () -> laptop.changeBasePrice(new BigDecimal(invalidPrice)));
+  }
+
+  @ParameterizedTest(name = "Available Items: ''{0}'' - is Negative Number")
+  @ValueSource(ints = {-1, -1241251252,})
+  void shouldThrowWhenNewAvailableItemsIsNegativeNumber(int invalidNumber) {
+    Product laptop = Laptop.of("Good name", new BigDecimal("100"), 1);
+
+    assertThrows(IllegalArgumentException.class,
+        () -> laptop.changeAvailableItems(invalidNumber));
+  }
+
 
   @ParameterizedTest(name = "name: ''{0}'' - is too short")
   @ValueSource(strings = {"TV", "  TV  "})
@@ -81,4 +100,30 @@ class ProductTest {
     assertEquals("Mac", product.getName());
   }
 
+  @Test
+  void shouldChangeNameWhenNewNameIsValid() {
+    Product laptop = Laptop.of("Good name", new BigDecimal("100"), 1);
+
+    laptop.changeName("  Dell XPS  ");
+
+    assertEquals("Dell XPS", laptop.getName());
+  }
+
+  @Test
+  void shouldChangeBasePriceWhenNewPriceIsPositive() {
+    Product laptop = Laptop.of("Good name", new BigDecimal("100"), 1);
+
+    laptop.changeBasePrice(new BigDecimal("0.01"));
+
+    assertEquals(new BigDecimal("0.01"), laptop.getBasePrice());
+  }
+
+  @Test
+  void shouldChangeAvailableItemsToZero() {
+    Product laptop = Laptop.of("Good name", new BigDecimal("100"), 1);
+
+    laptop.changeAvailableItems(0);
+
+    assertEquals(0, laptop.getAvailableItems());
+  }
 }
