@@ -7,10 +7,14 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import shop.domain.Laptop;
 import shop.domain.Product;
+import shop.domain.ProductType;
+import shop.domain.Smartphone;
+import shop.dto.ProductDto;
 import shop.exception.ProductNotFoundException;
 import shop.repository.ProductRepository;
 
 import java.math.BigDecimal;
+import java.util.List;
 import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -105,5 +109,74 @@ class ProductServiceImplTest {
     assertThatThrownBy(() -> productService.remove(productId))
         .isInstanceOf(ProductNotFoundException.class);
     verify(productRepository, never()).delete(any());
+  }
+
+  @Test
+  void shouldReturnOnlyProductsOfGivenType() {
+    Product dell = Laptop.of("Dell", new BigDecimal("3000"), 5);
+    Product iphone = Smartphone.of("iPhone", new BigDecimal("4000"), 3);
+    Product lenovo = Laptop.of("Lenovo", new BigDecimal("2500"), 2);
+    when(productRepository.findAll()).thenReturn(List.of(dell, iphone, lenovo));
+
+    List<ProductDto> result = productService.findByType(ProductType.LAPTOP);
+
+    assertThat(result)
+        .extracting(ProductDto::name)
+        .containsExactly("Dell", "Lenovo");
+  }
+
+  @Test
+  void shouldReturnEmptyListWhenNoProductOfGivenType() {
+    Product dell = Laptop.of("Dell", new BigDecimal("3000"), 5);
+    when(productRepository.findAll()).thenReturn(List.of(dell));
+
+    List<ProductDto> result = productService.findByType(ProductType.SMARTPHONE);
+
+    assertThat(result).isEmpty();
+  }
+
+  @Test
+  void shouldReturnAllProducts() {
+    Product dell = Laptop.of("Dell", new BigDecimal("3000"), 5);
+    Product iphone = Smartphone.of("iPhone", new BigDecimal("4000"), 3);
+    when(productRepository.findAll()).thenReturn(List.of(dell, iphone));
+
+    List<ProductDto> result = productService.findAll();
+
+    assertThat(result)
+        .extracting(ProductDto::name)
+        .containsExactly("Dell", "iPhone");
+  }
+
+  @Test
+  void shouldReturnEmptyListWhenNoProducts() {
+    when(productRepository.findAll()).thenReturn(List.of());
+
+    List<ProductDto> result = productService.findAll();
+
+    assertThat(result).isEmpty();
+  }
+
+  @Test
+  void shouldReturnProductWhenFoundById() {
+    Long productId = 1L;
+    Product dell = Laptop.of("Dell", new BigDecimal("3000"), 5);
+    when(productRepository.findById(productId)).thenReturn(Optional.of(dell));
+
+    ProductDto result = productService.findById(productId);
+
+    assertThat(result.name()).isEqualTo("Dell");
+    assertThat(result.productType()).isEqualTo(ProductType.LAPTOP);
+    assertThat(result.basePrice()).isEqualByComparingTo("3000");
+    assertThat(result.availableItems()).isEqualTo(5);
+  }
+
+  @Test
+  void shouldThrowWhenFindingMissingProductById() {
+    Long productId = 1L;
+    when(productRepository.findById(productId)).thenReturn(Optional.empty());
+
+    assertThatThrownBy(() -> productService.findById(productId))
+        .isInstanceOf(ProductNotFoundException.class);
   }
 }

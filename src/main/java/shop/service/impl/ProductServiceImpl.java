@@ -11,7 +11,6 @@ import shop.service.ProductService;
 
 import java.math.BigDecimal;
 import java.util.List;
-import java.util.Optional;
 
 @RequiredArgsConstructor
 public class ProductServiceImpl implements ProductService {
