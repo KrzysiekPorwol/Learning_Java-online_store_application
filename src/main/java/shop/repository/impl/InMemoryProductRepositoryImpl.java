@@ -42,7 +42,11 @@ public class InMemoryProductRepositoryImpl implements ProductRepository {
 
   @Override
   public List<Product> findByType(ProductType productType) {
-    return products.values().stream().filter(product -> product.getProductType()==(productType)).toList();
+    return products.values()
+        .stream()
+        .filter(
+            product -> product.getProductType()==(productType))
+        .toList();
   }
 
   @Override
