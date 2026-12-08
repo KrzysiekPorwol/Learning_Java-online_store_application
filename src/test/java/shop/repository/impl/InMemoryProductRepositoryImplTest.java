@@ -3,6 +3,8 @@ package shop.repository.impl;
 import org.junit.jupiter.api.Test;
 import shop.domain.Laptop;
 import shop.domain.Product;
+import shop.domain.ProductType;
+import shop.domain.Smartphone;
 import shop.exception.ProductNotFoundException;
 import shop.repository.ProductRepository;
 
@@ -10,6 +12,7 @@ import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.*;
 
 class InMemoryProductRepositoryImplTest {
@@ -69,5 +72,31 @@ class InMemoryProductRepositoryImplTest {
 
     assertThrows(UnsupportedOperationException.class,
         () -> products.add(product));
+  }
+
+  @Test
+  void shouldReturnOnlyProductsOfGivenType() {
+    Product dell = Laptop.of("Dell", new BigDecimal("3000"), 5);
+    Product iphone = Smartphone.of("iPhone", new BigDecimal("4000"), 3);
+    Product lenovo = Laptop.of("Lenovo", new BigDecimal("2500"), 2);
+    repository.save(dell);
+    repository.save(iphone);
+    repository.save(lenovo);
+
+    List<Product> result = repository.findByType(ProductType.LAPTOP);
+
+    assertThat(result)
+        .extracting(Product::getName)
+        .containsExactlyInAnyOrder("Dell", "Lenovo");
+  }
+
+  @Test
+  void shouldReturnEmptyListWhenNoProductOfGivenType() {
+    Product dell = Laptop.of("Dell", new BigDecimal("3000"), 5);
+    repository.save(dell);
+
+    List<Product> result = repository.findByType(ProductType.SMARTPHONE);
+
+    assertThat(result).isEmpty();
   }
 }

@@ -112,23 +112,20 @@ class ProductServiceImplTest {
   }
 
   @Test
-  void shouldReturnOnlyProductsOfGivenType() {
+  void shouldReturnProductsOfGivenTypeAsDto() {
     Product dell = Laptop.of("Dell", new BigDecimal("3000"), 5);
-    Product iphone = Smartphone.of("iPhone", new BigDecimal("4000"), 3);
-    Product lenovo = Laptop.of("Lenovo", new BigDecimal("2500"), 2);
-    when(productRepository.findAll()).thenReturn(List.of(dell, iphone, lenovo));
+    when(productRepository.findByType(ProductType.LAPTOP)).thenReturn(List.of(dell));
 
     List<ProductDto> result = productService.findByType(ProductType.LAPTOP);
 
-    assertThat(result)
-        .extracting(ProductDto::name)
-        .containsExactly("Dell", "Lenovo");
+    assertThat(result).hasSize(1);
+    assertThat(result.getFirst().name()).isEqualTo("Dell");
+    assertThat(result.getFirst().type()).isEqualTo(ProductType.LAPTOP);
   }
 
   @Test
-  void shouldReturnEmptyListWhenNoProductOfGivenType() {
-    Product dell = Laptop.of("Dell", new BigDecimal("3000"), 5);
-    when(productRepository.findAll()).thenReturn(List.of(dell));
+  void shouldReturnEmptyListWhenRepositoryFindsNoProductOfGivenType() {
+    when(productRepository.findByType(ProductType.SMARTPHONE)).thenReturn(List.of());
 
     List<ProductDto> result = productService.findByType(ProductType.SMARTPHONE);
 
@@ -166,7 +163,7 @@ class ProductServiceImplTest {
     ProductDto result = productService.findById(productId);
 
     assertThat(result.name()).isEqualTo("Dell");
-    assertThat(result.productType()).isEqualTo(ProductType.LAPTOP);
+    assertThat(result.type()).isEqualTo(ProductType.LAPTOP);
     assertThat(result.basePrice()).isEqualByComparingTo("3000");
     assertThat(result.availableItems()).isEqualTo(5);
   }
