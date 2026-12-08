@@ -9,6 +9,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import shop.domain.Laptop;
 import shop.domain.Product;
 import shop.exception.ProductNotFoundException;
+import shop.exception.ValidationException;
 import shop.repository.ProductRepository;
 import shop.service.ProductService;
 
@@ -65,7 +66,7 @@ class InventoryServiceImplTest {
     when(productRepository.findById(productId)).thenReturn(Optional.of(product));
 
     assertThatThrownBy(() -> invService.setStock(productId, -1))
-        .isInstanceOf(IllegalArgumentException.class);
+        .isInstanceOf(ValidationException.class);
 
     verify(productRepository, never()).save(any());
     assertThat(product.getAvailableItems()).isEqualTo(5);

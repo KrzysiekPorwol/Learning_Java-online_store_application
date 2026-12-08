@@ -2,22 +2,22 @@ package shop.validation;
 
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
+import shop.exception.ValidationException;
 
 
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 public final class Validator {
 
-  public static <T> T requireNonNull(T value, String fieldName) {
+  public static <T> void requireNonNull(T value, String fieldName) {
     if (value == null) {
       throw new IllegalArgumentException(fieldName + " cannot be null");
     }
-    return value;
   }
 
   public static <T extends Comparable<T>> T requireGreaterThan(T value, T min, String fieldName) {
     requireNonNull(value, fieldName);
     if (value.compareTo(min) <= 0) {
-      throw new IllegalArgumentException(fieldName + " must be greater than " + min);
+      throw ValidationException.mustBeGreaterThan(fieldName, min);
     }
     return value;
   }
@@ -25,7 +25,7 @@ public final class Validator {
   public static <T extends Comparable<T>> T requireAtLeast(T value, T min, String fieldName) {
     requireNonNull(value, fieldName);
     if (value.compareTo(min) < 0) {
-      throw new IllegalArgumentException(fieldName + " must be at least " + min);
+      throw ValidationException.mustBeAtLeast(fieldName, min);
     }
     return value;
   }
@@ -33,13 +33,14 @@ public final class Validator {
   public static void requireMinLength(String value, int min, String fieldName) {
     requireNonNull(value, fieldName);
     if (value.strip().length() < min) {
-      throw new IllegalArgumentException(fieldName + " must have at least " + min + " characters");
+      throw ValidationException.tooShort(fieldName, min);
     }
   }
 
   public static String requireNonBlank(String value, String fieldName) {
-    if (value == null || value.isBlank()) {
-      throw new IllegalArgumentException(fieldName + " cannot be blank");
+    requireNonNull(value, fieldName);
+    if (value.isBlank()) {
+      throw ValidationException.blank(fieldName);
     }
     return value;
   }
