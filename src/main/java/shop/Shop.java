@@ -1,7 +1,34 @@
 package shop;
 
+import shop.domain.ProductType;
+import shop.dto.CreateProductCommand;
+import shop.repository.ProductRepository;
+import shop.repository.impl.InMemoryProductRepositoryImpl;
+import shop.service.ProductService;
+import shop.service.impl.ProductServiceImpl;
+
+import java.math.BigDecimal;
+import java.util.Scanner;
+
 public class Shop {
+
   static void main() {
+    ProductRepository productRepository = new InMemoryProductRepositoryImpl();
+    ProductService productService = new ProductServiceImpl(productRepository);
+
+    addSampleProducts(productService);
+
+    Scanner scanner = new Scanner(System.in);
+
     System.out.println("Welcome in my online shop! ");
+  }
+
+  // Tymczasowe dane, dopóki nie ma panelu admina (a później zapisu do pliku)
+  private static void addSampleProducts(ProductService productService) {
+    productService.add(new CreateProductCommand(ProductType.LAPTOP, "Lenovo ThinkPad T14", new BigDecimal("4999.00"), 10));
+    productService.add(new CreateProductCommand(ProductType.LAPTOP, "MacBook Air M3", new BigDecimal("5499.00"), 5));
+    productService.add(new CreateProductCommand(ProductType.SMARTPHONE, "Samsung Galaxy S24", new BigDecimal("3799.00"), 15));
+    productService.add(new CreateProductCommand(ProductType.SMARTPHONE, "iPhone 15", new BigDecimal("4299.00"), 8));
+    productService.add(new CreateProductCommand(ProductType.ELECTRONIC, "Sony WH-1000XM5", new BigDecimal("1299.00"), 20));
   }
 }
