@@ -6,7 +6,7 @@ import java.math.BigDecimal;
 
 public record ProductDto(
     Long id,
-    ProductType productType,
+    ProductType type,
     String name,
     BigDecimal basePrice,
     int availableItems
