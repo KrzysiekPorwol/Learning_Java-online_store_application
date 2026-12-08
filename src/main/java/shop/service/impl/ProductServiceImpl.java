@@ -1,8 +1,8 @@
 package shop.service.impl;
 
 import lombok.RequiredArgsConstructor;
-import shop.domain.Product;
-import shop.domain.ProductType;
+import shop.domain.*;
+import shop.dto.CreateProductCommand;
 import shop.dto.ProductDto;
 import shop.exception.ProductNotFoundException;
 import shop.mapper.ProductMapper;
@@ -18,7 +18,12 @@ public class ProductServiceImpl implements ProductService {
   private final ProductRepository productRepository;
 
   @Override
-  public void add(Product product) {
+  public void add(CreateProductCommand command) {
+    Product product = switch (command.productType()) {
+      case LAPTOP -> Laptop.of(command.name(), command.basePrice(), command.availableItems());
+      case SMARTPHONE -> Smartphone.of(command.name(), command.basePrice(), command.availableItems());
+      case ELECTRONIC -> Electronic.of(command.name(), command.basePrice(), command.availableItems());
+    };
     productRepository.save(product);
   }
 

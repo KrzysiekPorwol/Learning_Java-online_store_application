@@ -8,6 +8,6 @@ public record CreateProductCommand(
     ProductType productType,
     String name,
     BigDecimal basePrice,
-    int quantity
+    int availableItems
 ) {
 }

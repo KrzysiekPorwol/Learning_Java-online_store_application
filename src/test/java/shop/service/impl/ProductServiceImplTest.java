@@ -2,13 +2,20 @@ package shop.service.impl;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
+import org.mockito.ArgumentCaptor;
+import org.mockito.Captor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import shop.domain.Electronic;
 import shop.domain.Laptop;
 import shop.domain.Product;
 import shop.domain.ProductType;
 import shop.domain.Smartphone;
+import shop.dto.CreateProductCommand;
 import shop.dto.ProductDto;
 import shop.exception.ProductNotFoundException;
 import shop.repository.ProductRepository;
@@ -16,6 +23,7 @@ import shop.repository.ProductRepository;
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Stream;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -27,6 +35,9 @@ class ProductServiceImplTest {
 
   @Mock
   ProductRepository productRepository;
+
+  @Captor
+  ArgumentCaptor<Product> productCaptor;
 
   @InjectMocks
   ProductServiceImpl productService;
@@ -81,13 +92,28 @@ class ProductServiceImplTest {
     verify(productRepository, never()).save(any());
   }
 
-  @Test
-  void shouldAddAndSaveProduct() {
-    Product product = Laptop.of("Laptop", new BigDecimal("10"), 5);
+  @ParameterizedTest(name = "{0} -> {1}")
+  @MethodSource("productTypesWithClasses")
+  void shouldCreateProductOfGivenTypeAndSaveIt(ProductType type, Class<? extends Product> expectedClass) {
+    CreateProductCommand command = new CreateProductCommand(type, "Product", new BigDecimal("10"), 5);
 
-    productService.add(product);
+    productService.add(command);
 
-    verify(productRepository).save(product);
+    verify(productRepository).save(productCaptor.capture());
+    Product savedProduct = productCaptor.getValue();
+    assertThat(savedProduct).isInstanceOf(expectedClass);
+    assertThat(savedProduct.getProductType()).isEqualTo(type);
+    assertThat(savedProduct.getName()).isEqualTo("Product");
+    assertThat(savedProduct.getBasePrice()).isEqualByComparingTo("10");
+    assertThat(savedProduct.getAvailableItems()).isEqualTo(5);
+  }
+
+  static Stream<Arguments> productTypesWithClasses() {
+    return Stream.of(
+        Arguments.of(ProductType.LAPTOP, Laptop.class),
+        Arguments.of(ProductType.SMARTPHONE, Smartphone.class),
+        Arguments.of(ProductType.ELECTRONIC, Electronic.class)
+    );
   }
 
   @Test

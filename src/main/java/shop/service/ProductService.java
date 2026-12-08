@@ -1,7 +1,7 @@
 package shop.service;
 
-import shop.domain.Product;
 import shop.domain.ProductType;
+import shop.dto.CreateProductCommand;
 import shop.dto.ProductDto;
 
 import java.math.BigDecimal;
@@ -9,7 +9,7 @@ import java.util.List;
 
 public interface ProductService {
 
-  void add(Product product);
+  void add(CreateProductCommand command);
 
   void remove(Long id);
 
