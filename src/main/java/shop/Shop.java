@@ -7,6 +7,7 @@ import shop.repository.impl.InMemoryProductRepositoryImpl;
 import shop.service.ProductService;
 import shop.service.impl.ProductServiceImpl;
 import shop.ui.ConsoleReader;
+import shop.ui.ProductMenu;
 import shop.ui.ShopMenu;
 
 import java.math.BigDecimal;
@@ -25,7 +26,8 @@ public class Shop {
 
     System.out.println("Welcome in my online shop! ");
 
-    ShopMenu shopMenu = new ShopMenu(consoleReader, productService);
+    ProductMenu productMenu = new ProductMenu(consoleReader, productService);
+    ShopMenu shopMenu = new ShopMenu(consoleReader, productMenu);
 
     shopMenu.showMenu();
   }
