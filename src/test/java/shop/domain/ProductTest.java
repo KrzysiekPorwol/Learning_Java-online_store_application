@@ -1,6 +1,7 @@
 package shop.domain;
 
 import org.junit.jupiter.api.Test;
+import shop.exception.ValidationException;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
@@ -38,31 +39,59 @@ class ProductTest {
   }
 
   @ParameterizedTest(name = "blank name: ''{0}'' - is rejected")
-  @ValueSource(strings = {"    ", ""} )
+  @ValueSource(strings = {"    ", ""})
   void shouldThrowWhenNameIsBlank(String invalidName) {
-    assertThrows(IllegalArgumentException.class,
+    assertThrows(ValidationException.class,
         () -> Laptop.of(invalidName, new BigDecimal("10"), 1));
   }
 
   @ParameterizedTest(name = "Available Items: ''{0}'' - is Negative Number")
   @ValueSource(ints = {-1, -1241251252,})
   void shouldThrowWhenAvailableItemsIsNegativeNumber(int invalidNumber) {
-    assertThrows(IllegalArgumentException.class,
+    assertThrows(ValidationException.class,
         () -> Laptop.of("Laptop", new BigDecimal("10"), invalidNumber));
   }
 
   @ParameterizedTest(name = "base price: {0} - is rejected")
   @ValueSource(strings = {"0", "-0.01", "-100"})
   void shouldThrowWhenBasePriceIsNotPositive(String invalidPrice) {
-    assertThrows(IllegalArgumentException.class,
+    assertThrows(ValidationException.class,
         () -> Laptop.of("Laptop", new BigDecimal(invalidPrice), 1));
   }
+
+  @ParameterizedTest(name = "base price: {0} - is rejected")
+  @ValueSource(strings = {"0", "-0.01", "-100"})
+  void shouldThrowWhenNewBasePriceIsNotPositive(String invalidPrice) {
+    Product laptop = Laptop.of("Good name", new BigDecimal("100"), 1);
+
+    assertThrows(ValidationException.class,
+        () -> laptop.changeBasePrice(new BigDecimal(invalidPrice)));
+  }
+
+  @ParameterizedTest(name = "Available Items: ''{0}'' - is Negative Number")
+  @ValueSource(ints = {-1, -1241251252,})
+  void shouldThrowWhenNewAvailableItemsIsNegativeNumber(int invalidNumber) {
+    Product laptop = Laptop.of("Good name", new BigDecimal("100"), 1);
+
+    assertThrows(ValidationException.class,
+        () -> laptop.changeAvailableItems(invalidNumber));
+  }
+
 
   @ParameterizedTest(name = "name: ''{0}'' - is too short")
   @ValueSource(strings = {"TV", "  TV  "})
   void shouldThrowWhenNameIsTooShort(String shortName) {
-    assertThrows(IllegalArgumentException.class,
+    assertThrows(ValidationException.class,
         () -> Laptop.of(shortName, new BigDecimal("10"), 1));
+  }
+
+  @ParameterizedTest(name = "name: ''{0}'' - is too short")
+  @ValueSource(strings = {"TV", "  TV  "})
+  void shouldThrowWhenNewNameIsTooShort(String shortName) {
+    Product laptop = Laptop.of("Good name", new BigDecimal("10"), 1);
+
+    assertThrows(ValidationException.class,
+        () -> laptop.changeName(shortName));
   }
 
   @Test
@@ -72,4 +101,30 @@ class ProductTest {
     assertEquals("Mac", product.getName());
   }
 
+  @Test
+  void shouldChangeNameWhenNewNameIsValid() {
+    Product laptop = Laptop.of("Good name", new BigDecimal("100"), 1);
+
+    laptop.changeName("  Dell XPS  ");
+
+    assertEquals("Dell XPS", laptop.getName());
+  }
+
+  @Test
+  void shouldChangeBasePriceWhenNewPriceIsPositive() {
+    Product laptop = Laptop.of("Good name", new BigDecimal("100"), 1);
+
+    laptop.changeBasePrice(new BigDecimal("0.01"));
+
+    assertEquals(new BigDecimal("0.01"), laptop.getBasePrice());
+  }
+
+  @Test
+  void shouldChangeAvailableItemsToZero() {
+    Product laptop = Laptop.of("Good name", new BigDecimal("100"), 1);
+
+    laptop.changeAvailableItems(0);
+
+    assertEquals(0, laptop.getAvailableItems());
+  }
 }

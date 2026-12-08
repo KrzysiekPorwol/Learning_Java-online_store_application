@@ -1,6 +1,7 @@
 package shop.domain;
 
 import lombok.Getter;
+import shop.validation.Validator;
 
 import java.math.BigDecimal;
 
@@ -16,21 +17,9 @@ public abstract class Product {
   private int availableItems;
 
   protected Product(String name, BigDecimal basePrice, int availableItems, ProductType productType) {
-    if (name == null) {
-      throw new IllegalArgumentException("name cannot be null");
-    }
-    if (name.strip().length() < MIN_LENGTH_NAME) {
-      throw new IllegalArgumentException("name cannot be shorter than " + MIN_LENGTH_NAME);
-    }
-    if (basePrice == null || basePrice.signum() <= 0) {
-      throw new IllegalArgumentException("basePrice must be greater than 0");
-    }
-    if (availableItems < 0) {
-      throw new IllegalArgumentException("availableItems cannot be negative");
-    }
-    this.name = name.strip();
-    this.basePrice = basePrice;
-    this.availableItems = availableItems;
+    this.name = validateName(name);
+    this.basePrice = Validator.requireGreaterThan(basePrice, BigDecimal.ZERO, "Base Price");
+    this.availableItems = Validator.requireAtLeast(availableItems, 0, "Available items");
     this.productType = productType;
   }
 
@@ -44,4 +33,20 @@ public abstract class Product {
     this.id = id;
   }
 
+  public void changeName(String newName) {
+    this.name = validateName(newName);
+  }
+
+  public void changeBasePrice(BigDecimal newPrice) {
+    this.basePrice = Validator.requireGreaterThan(newPrice, BigDecimal.ZERO, "Base Price");
+  }
+
+  public void changeAvailableItems(int value) {
+    this.availableItems = Validator.requireAtLeast(value, 0, "Available items");
+  }
+
+  private static String validateName(String name) {
+    Validator.requireMinLength(name, MIN_LENGTH_NAME, "name");
+    return name.strip();
+  }
 }
