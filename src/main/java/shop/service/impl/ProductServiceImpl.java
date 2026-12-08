@@ -57,11 +57,8 @@ public class ProductServiceImpl implements ProductService {
 
   @Override
   public List<ProductDto> findByType(ProductType productType) {
-    return productRepository.findAll()
-        .stream()
-        .filter(product -> product.getProductType()==(productType))
+    return productRepository.findByType(productType).stream()
         .map(ProductMapper::toDto).toList();
-
   }
 
   private Product getProduct(Long id) {

@@ -1,6 +1,7 @@
 package shop.repository.impl;
 
 import shop.domain.Product;
+import shop.domain.ProductType;
 import shop.exception.ProductNotFoundException;
 import shop.repository.ProductRepository;
 
@@ -37,6 +38,11 @@ public class InMemoryProductRepositoryImpl implements ProductRepository {
   @Override
   public List<Product> findAll() {
     return List.copyOf(products.values());
+  }
+
+  @Override
+  public List<Product> findByType(ProductType productType) {
+    return products.values().stream().filter(product -> product.getProductType()==(productType)).toList();
   }
 
   @Override
