@@ -6,6 +6,8 @@ import shop.repository.ProductRepository;
 import shop.repository.impl.InMemoryProductRepositoryImpl;
 import shop.service.ProductService;
 import shop.service.impl.ProductServiceImpl;
+import shop.ui.ConsoleReader;
+import shop.ui.ShopMenu;
 
 import java.math.BigDecimal;
 import java.util.Scanner;
@@ -19,8 +21,13 @@ public class Shop {
     addSampleProducts(productService);
 
     Scanner scanner = new Scanner(System.in);
+    ConsoleReader consoleReader = new ConsoleReader(scanner);
 
     System.out.println("Welcome in my online shop! ");
+
+    ShopMenu shopMenu = new ShopMenu(consoleReader, productService);
+
+    shopMenu.showMenu();
   }
 
   // Tymczasowe dane, dopóki nie ma panelu admina (a później zapisu do pliku)
