@@ -1,4 +1,4 @@
-package shop.ui;
+package shop.ui.options;
 
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -8,9 +8,11 @@ import java.util.Optional;
 @RequiredArgsConstructor
 @Getter
 public enum MenuOption {
-  SHOW_PRODUCTS(1, "Show all products"),
-  SHOW_PRODUCTS_BY_TYPE(2, "Show products by type"),
-  ADMIN_PANEL(3, "Admin panel"),
+  BROWSE_PRODUCTS(1, "Show products"),
+  ADD_PRODUCT_TO_CART(2, "Add product to cart"),
+  SHOW_CART(3, "Show cart"),
+  LOG_IN(4, "Log in"),
+  ADMIN_PANEL(5, "Admin panel"),
   EXIT(0, "Exit");
 
   private final int number;
