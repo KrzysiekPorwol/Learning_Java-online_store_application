@@ -4,7 +4,9 @@ import shop.domain.ProductType;
 import shop.dto.CreateProductCommand;
 import shop.repository.ProductRepository;
 import shop.repository.impl.InMemoryProductRepositoryImpl;
+import shop.service.InventoryService;
 import shop.service.ProductService;
+import shop.service.impl.InventoryServiceImpl;
 import shop.service.impl.ProductServiceImpl;
 import shop.ui.AdminMenu;
 import shop.ui.ConsoleReader;
@@ -19,6 +21,7 @@ public class Shop {
   static void main() {
     ProductRepository productRepository = new InMemoryProductRepositoryImpl();
     ProductService productService = new ProductServiceImpl(productRepository);
+    InventoryService inventoryService = new InventoryServiceImpl(productRepository);
 
     addSampleProducts(productService);
 
@@ -28,7 +31,7 @@ public class Shop {
     System.out.println("Welcome in my online shop! ");
 
     ProductMenu productMenu = new ProductMenu(consoleReader, productService);
-    AdminMenu adminMenu = new AdminMenu(consoleReader, productService);
+    AdminMenu adminMenu = new AdminMenu(consoleReader, productService, inventoryService);
 
     ShopMenu shopMenu = new ShopMenu(consoleReader, productMenu, adminMenu);
 

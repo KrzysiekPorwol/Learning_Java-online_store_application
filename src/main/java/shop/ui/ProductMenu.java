@@ -53,7 +53,7 @@ public class ProductMenu {
   }
 
   private void showChosenTypeProducts() {
-    printProductTypes();
+    ConsolePrinter.printProductTypes();
     int choice = consoleReader.readInt();
     ProductType option = ProductType
         .fromNumber(choice)
@@ -65,11 +65,5 @@ public class ProductMenu {
     System.out.println("Enter product id: ");
     Long choice = (long) consoleReader.readInt();
     System.out.println(productService.findById(choice));
-  }
-
-  static void printProductTypes() {
-    for (ProductType m : ProductType.values()) {
-      System.out.println(m.getNumber() + " | " + m.getDescription());
-    }
   }
 }
