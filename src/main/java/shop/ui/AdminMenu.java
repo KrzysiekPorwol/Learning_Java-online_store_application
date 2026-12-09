@@ -41,7 +41,7 @@ public class AdminMenu {
     switch (option) {
       case ADD_PRODUCT -> addProduct();
       case EDIT_PRODUCT -> editProduct();
-      case REMOVE_PRODUCT ->  System.out.println("a");
+      case REMOVE_PRODUCT ->  removeProduct();
       case BACK -> {}
     }
     return option;
@@ -70,9 +70,7 @@ public class AdminMenu {
   }
 
   private void editProduct() {
-    productService.findAll().forEach(System.out::println);
-    System.out.println("Enter product id: ");
-    Long id = (long) consoleReader.readInt();
+    Long id = printProductAndAskForId();
     productService.findById(id);
 
     boolean repeat = true;
@@ -125,5 +123,17 @@ public class AdminMenu {
     System.out.println("Write new available items: ");
     int newStock = consoleReader.readInt();
     inventoryService.setStock(id, newStock);
+  }
+
+  private void removeProduct() {
+    Long id = printProductAndAskForId();
+    productService.remove(id);
+    productService.findAll().forEach(System.out::println);
+  }
+
+  private Long printProductAndAskForId () {
+    productService.findAll().forEach(System.out::println);
+    System.out.println("Enter product id: ");
+    return (long) consoleReader.readInt();
   }
 }
