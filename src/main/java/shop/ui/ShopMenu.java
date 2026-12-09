@@ -10,6 +10,7 @@ public class ShopMenu {
 
   private final ConsoleReader consoleReader;
   private final ProductMenu productMenu;
+  private final AdminMenu adminMenu;
 
   public void showMenu() {
     boolean repeat = true;
@@ -27,7 +28,7 @@ public class ShopMenu {
   }
 
   private MenuOption navigateMenu() {
-    int choice = consoleReader.readUserInputMenu();
+    int choice = consoleReader.readInt();
     MenuOption option = MenuOption.fromNumber(choice).orElseThrow(() -> new InvalidInputException("wrong number"));
     switch (option) {
       case EXIT -> System.out.println("Bye!");
@@ -35,7 +36,7 @@ public class ShopMenu {
       case ADD_PRODUCT_TO_CART -> System.out.println("potem");
       case SHOW_CART -> System.out.println("potem");
       case LOG_IN -> System.out.println("potem");
-      case ADMIN_PANEL -> System.out.println("potem");
+      case ADMIN_PANEL -> adminMenu.showAdminMenu();
     }
     return option;
   }

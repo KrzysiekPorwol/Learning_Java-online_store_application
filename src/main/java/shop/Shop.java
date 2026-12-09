@@ -6,6 +6,7 @@ import shop.repository.ProductRepository;
 import shop.repository.impl.InMemoryProductRepositoryImpl;
 import shop.service.ProductService;
 import shop.service.impl.ProductServiceImpl;
+import shop.ui.AdminMenu;
 import shop.ui.ConsoleReader;
 import shop.ui.ProductMenu;
 import shop.ui.ShopMenu;
@@ -27,7 +28,9 @@ public class Shop {
     System.out.println("Welcome in my online shop! ");
 
     ProductMenu productMenu = new ProductMenu(consoleReader, productService);
-    ShopMenu shopMenu = new ShopMenu(consoleReader, productMenu);
+    AdminMenu adminMenu = new AdminMenu(consoleReader, productService);
+
+    ShopMenu shopMenu = new ShopMenu(consoleReader, productMenu, adminMenu);
 
     shopMenu.showMenu();
   }

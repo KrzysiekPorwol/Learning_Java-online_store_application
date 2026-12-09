@@ -11,4 +11,10 @@ public record ProductDto(
     BigDecimal basePrice,
     int availableItems
 ) {
+
+  @Override
+  public String toString() {
+    return String.format("#%-4d %-12s %-30s %10.2f zł   dostępnych: %d szt.",
+        id, type, name, basePrice, availableItems);
+  }
 }
