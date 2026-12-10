@@ -5,6 +5,7 @@ import shop.repository.userRepository.UserRepository;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Optional;
 
 public class InMemoryUserRepositoryImpl implements UserRepository {
 
@@ -21,5 +22,10 @@ public class InMemoryUserRepositoryImpl implements UserRepository {
   @Override
   public boolean existsByEmail(String email) {
     return users.containsKey(email);
+  }
+
+  @Override
+  public Optional<User> findByEmail(String email) {
+    return Optional.ofNullable(users.get(email));
   }
 }

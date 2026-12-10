@@ -12,7 +12,9 @@ public enum MenuOption {
   ADD_PRODUCT_TO_CART(2, "Add product to cart"),
   SHOW_CART(3, "Show cart"),
   LOG_IN(4, "Log in"),
-  ADMIN_PANEL(5, "Admin panel"),
+  REGISTER(5, "Register account"),
+  ADMIN_PANEL(6, "Admin panel"),
+  LOGOUT(7, "Logout"),
   EXIT(0, "Exit");
 
   private final int number;

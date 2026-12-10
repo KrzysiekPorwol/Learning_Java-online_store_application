@@ -1,10 +1,11 @@
 package shop.service.userService;
 
 import shop.dto.CreateUserCommand;
+import shop.dto.UserDto;
 
 public interface UserService {
 
   void register(CreateUserCommand command);
 
-  void login(String email);
+  UserDto login(String email);
 }

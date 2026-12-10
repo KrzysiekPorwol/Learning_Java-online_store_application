@@ -11,6 +11,7 @@ public class ShopMenu {
   private final ConsoleReader consoleReader;
   private final ProductMenu productMenu;
   private final AdminMenu adminMenu;
+  private final AccountMenu accountMenu;
 
   public void showMenu() {
     boolean repeat = true;
@@ -35,8 +36,10 @@ public class ShopMenu {
       case BROWSE_PRODUCTS -> productMenu.showProductMenu();
       case ADD_PRODUCT_TO_CART -> System.out.println("potem");
       case SHOW_CART -> System.out.println("potem");
-      case LOG_IN -> System.out.println("potem");
+      case LOG_IN -> accountMenu.login();
+      case REGISTER -> accountMenu.register();
       case ADMIN_PANEL -> adminMenu.showAdminMenu();
+      case LOGOUT -> accountMenu.logout();
     }
     return option;
   }

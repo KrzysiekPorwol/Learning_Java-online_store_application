@@ -17,11 +17,15 @@ public class User {
   private final Role role;
 
   public static User of(String name, String email, String city, String street) {
+    return restore(name, email, city, street, Role.CUSTOMER);
+  }
+
+  public static User restore(String name, String email, String city, String street, Role role) {
     return new User(
-        Validator.validateName(name, MIN_LENGTH),
+        Validator.validateValue(name, MIN_LENGTH, "name"),
         Validator.validateEmail(email),
-        new Address(Validator.validateName(city, MIN_LENGTH), Validator.validateName(street, MIN_LENGTH)),
-        Role.CUSTOMER
+        new Address(Validator.validateValue(city, MIN_LENGTH, "city"), Validator.validateValue(street, MIN_LENGTH, "street")),
+        Validator.requireNonNull(role, "role")
     );
   }
 }

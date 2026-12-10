@@ -3,9 +3,13 @@ package shop.service.userService.impl;
 import lombok.RequiredArgsConstructor;
 import shop.domain.users.User;
 import shop.dto.CreateUserCommand;
+import shop.dto.UserDto;
 import shop.exception.UserAlreadyExistsException;
+import shop.exception.UserNotFoundException;
+import shop.mapper.UserMapper;
 import shop.repository.userRepository.UserRepository;
 import shop.service.userService.UserService;
+import shop.validation.Validator;
 
 @RequiredArgsConstructor
 public class UserServiceImpl implements UserService {
@@ -22,6 +26,11 @@ public class UserServiceImpl implements UserService {
   }
 
   @Override
-  public void login(String email) {
+  public UserDto login(String email) {
+   String validEmail = Validator.validateEmail(email);
+    User user = userRepository.findByEmail(validEmail).orElseThrow(
+        () -> new UserNotFoundException(email)
+    );
+    return UserMapper.toDto(user);
   }
 }

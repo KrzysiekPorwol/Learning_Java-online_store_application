@@ -1,27 +1,41 @@
 package shop;
 
 import shop.domain.products.ProductType;
+import shop.domain.users.Role;
+import shop.domain.users.User;
 import shop.dto.CreateProductCommand;
 import shop.repository.productRepository.ProductRepository;
 import shop.repository.productRepository.impl.InMemoryProductRepositoryImpl;
+import shop.repository.userRepository.UserRepository;
+import shop.repository.userRepository.impl.InMemoryUserRepositoryImpl;
 import shop.service.productService.InventoryService;
 import shop.service.productService.ProductService;
 import shop.service.productService.impl.InventoryServiceImpl;
 import shop.service.productService.impl.ProductServiceImpl;
-import shop.ui.AdminMenu;
-import shop.ui.ConsoleReader;
-import shop.ui.ProductMenu;
-import shop.ui.ShopMenu;
+import shop.service.userService.UserService;
+import shop.service.userService.impl.UserServiceImpl;
+import shop.ui.*;
+import shop.ui.Session;
 
 import java.math.BigDecimal;
+import java.util.PrimitiveIterator;
 import java.util.Scanner;
 
 public class Shop {
 
+  private final static User ADMIN = User.restore("Admin", "Admin@Gmail.com", "Radlin", "Sosnowa", Role.ADMIN);
+
   static void main() {
+
     ProductRepository productRepository = new InMemoryProductRepositoryImpl();
+    UserRepository userRepository = new InMemoryUserRepositoryImpl();
     ProductService productService = new ProductServiceImpl(productRepository);
     InventoryService inventoryService = new InventoryServiceImpl(productRepository);
+    UserService userService = new UserServiceImpl(userRepository);
+
+    userRepository.save(ADMIN);
+
+    Session session = new Session();
 
     addSampleProducts(productService);
 
@@ -32,8 +46,9 @@ public class Shop {
 
     ProductMenu productMenu = new ProductMenu(consoleReader, productService);
     AdminMenu adminMenu = new AdminMenu(consoleReader, productService, inventoryService);
+    AccountMenu accountMenu = new AccountMenu(consoleReader, userService, session);
 
-    ShopMenu shopMenu = new ShopMenu(consoleReader, productMenu, adminMenu);
+    ShopMenu shopMenu = new ShopMenu(consoleReader, productMenu, adminMenu, accountMenu);
 
     shopMenu.showMenu();
   }

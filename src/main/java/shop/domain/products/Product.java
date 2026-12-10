@@ -17,7 +17,7 @@ public abstract class Product {
   private int availableItems;
 
   protected Product(String name, BigDecimal basePrice, int availableItems, ProductType productType) {
-    this.name = Validator.validateName(name, MIN_LENGTH_NAME);
+    this.name = Validator.validateValue(name, MIN_LENGTH_NAME, "name");
     this.basePrice = Validator.requireGreaterThan(basePrice, BigDecimal.ZERO, "Base Price");
     this.availableItems = Validator.requireAtLeast(availableItems, 0, "Available items");
     this.productType = productType;
@@ -34,7 +34,7 @@ public abstract class Product {
   }
 
   public void changeName(String newName) {
-    this.name = Validator.validateName(newName, MIN_LENGTH_NAME);
+    this.name = Validator.validateValue(newName, MIN_LENGTH_NAME, "name");
   }
 
   public void changeBasePrice(BigDecimal newPrice) {
