@@ -1,12 +1,12 @@
 package shop.ui;
 
 import lombok.RequiredArgsConstructor;
-import shop.domain.ProductType;
+import shop.domain.products.ProductType;
 import shop.dto.CreateProductCommand;
 import shop.exception.InvalidInputException;
 import shop.exception.ShopException;
-import shop.service.InventoryService;
-import shop.service.ProductService;
+import shop.service.productService.InventoryService;
+import shop.service.productService.ProductService;
 import shop.ui.options.AdminMenuOption;
 import shop.ui.options.EditProductOption;
 

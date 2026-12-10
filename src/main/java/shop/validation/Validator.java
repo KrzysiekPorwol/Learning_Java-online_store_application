@@ -4,9 +4,15 @@ import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 import shop.exception.ValidationException;
 
+import java.util.regex.Pattern;
+
 
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 public final class Validator {
+
+  private static final Pattern EMAIL_PATTERN = Pattern.compile(
+      "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$"
+  );
 
   public static <T> void requireNonNull(T value, String fieldName) {
     if (value == null) {
@@ -43,5 +49,21 @@ public final class Validator {
       throw ValidationException.blank(fieldName);
     }
     return value;
+  }
+
+  public static String validateName(String name, int minLengthName) {
+    Validator.requireMinLength(name, minLengthName, "name");
+    return name.strip();
+  }
+
+  public static String validateEmail(String email) {
+    if (email == null || email.isBlank()) {
+      throw ValidationException.blank(email);
+    }
+    String stripped = email.toLowerCase().strip();
+    if (!EMAIL_PATTERN.matcher(stripped).matches()) {
+      throw ValidationException.inCorrect(email);
+    }
+    return stripped;
   }
 }

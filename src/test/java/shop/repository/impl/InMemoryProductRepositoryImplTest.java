@@ -1,12 +1,13 @@
 package shop.repository.impl;
 
 import org.junit.jupiter.api.Test;
-import shop.domain.Laptop;
-import shop.domain.Product;
-import shop.domain.ProductType;
-import shop.domain.Smartphone;
+import shop.domain.products.Laptop;
+import shop.domain.products.Product;
+import shop.domain.products.ProductType;
+import shop.domain.products.Smartphone;
 import shop.exception.ProductNotFoundException;
-import shop.repository.ProductRepository;
+import shop.repository.productRepository.ProductRepository;
+import shop.repository.productRepository.impl.InMemoryProductRepositoryImpl;
 
 import java.math.BigDecimal;
 import java.util.List;

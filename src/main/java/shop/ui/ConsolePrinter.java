@@ -2,7 +2,7 @@ package shop.ui;
 
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
-import shop.domain.ProductType;
+import shop.domain.products.ProductType;
 
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 public final class ConsolePrinter {

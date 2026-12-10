@@ -1,6 +1,6 @@
 package shop.dto;
 
-import shop.domain.ProductType;
+import shop.domain.products.ProductType;
 
 import java.math.BigDecimal;
 
