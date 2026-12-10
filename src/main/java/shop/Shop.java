@@ -48,7 +48,7 @@ public class Shop {
     AdminMenu adminMenu = new AdminMenu(consoleReader, productService, inventoryService);
     AccountMenu accountMenu = new AccountMenu(consoleReader, userService, session);
 
-    ShopMenu shopMenu = new ShopMenu(consoleReader, productMenu, adminMenu, accountMenu);
+    ShopMenu shopMenu = new ShopMenu(consoleReader, productMenu, adminMenu, accountMenu, session);
 
     shopMenu.showMenu();
   }

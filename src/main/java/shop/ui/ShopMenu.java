@@ -12,6 +12,7 @@ public class ShopMenu {
   private final ProductMenu productMenu;
   private final AdminMenu adminMenu;
   private final AccountMenu accountMenu;
+  private final Session session;
 
   public void showMenu() {
     boolean repeat = true;
@@ -38,7 +39,10 @@ public class ShopMenu {
       case SHOW_CART -> System.out.println("potem");
       case LOG_IN -> accountMenu.login();
       case REGISTER -> accountMenu.register();
-      case ADMIN_PANEL -> adminMenu.showAdminMenu();
+      case ADMIN_PANEL -> {
+        session.requireAdmin();
+        adminMenu.showAdminMenu();
+      }
       case LOGOUT -> accountMenu.logout();
     }
     return option;
