@@ -33,7 +33,7 @@ class ValidatorTest {
   void shouldRejectBlankEmail(String email) {
     assertThatThrownBy(() -> Validator.validateEmail(email))
         .isInstanceOf(ValidationException.class)
-        .hasMessage(email + " cannot be blank");
+        .hasMessage("email cannot be blank");
   }
 
   @Test

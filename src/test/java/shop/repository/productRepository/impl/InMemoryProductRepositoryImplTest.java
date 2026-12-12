@@ -1,4 +1,4 @@
-package shop.repository.impl;
+package shop.repository.productRepository.impl;
 
 import org.junit.jupiter.api.Test;
 import shop.domain.products.Laptop;

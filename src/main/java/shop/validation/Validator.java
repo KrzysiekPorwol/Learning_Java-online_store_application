@@ -59,7 +59,7 @@ public final class Validator {
 
   public static String validateEmail(String email) {
     if (email == null || email.isBlank()) {
-      throw ValidationException.blank(email);
+      throw ValidationException.blank("email");
     }
     String trimmed = email.toLowerCase().strip();
     if (!EMAIL_PATTERN.matcher(trimmed).matches()) {
