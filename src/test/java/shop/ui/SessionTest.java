@@ -17,15 +17,15 @@ class SessionTest {
 
   private final Session session = new Session();
   private final static UserDto VALID_USER_DTO = new UserDto(
-      "Jan Kowalski",
+      "Krzysztof Ibisz",
       "test@gmail.com",
-      new AddressDto("Warszawa", "Sosnowa"),
+      new AddressDto("Radlin", "Sosnowa"),
       Role.CUSTOMER
   );
   private final static UserDto ADMIN_USER_DTO = new UserDto(
       "Anna Nowak",
       "admin@gmail.com",
-      new AddressDto("Warszawa", "Sosnowa"),
+      new AddressDto("Radlin", "Sosnowa"),
       Role.ADMIN
   );
 

@@ -14,8 +14,8 @@ class UserTest {
 
   private final static String VALID_NAME = "Krzysztof Ibisz";
   private final static String VALID_EMAIL = "test@gmail.pl";
-  private final static String VALID_CITY = "Gliwice";
-  private final static String VALID_STREET = "Lipowa";
+  private final static String VALID_CITY = "Radlin";
+  private final static String VALID_STREET = "Sosnowa";
 
   @Test
   void shouldCreateCustomerWhenDataIsValid() {
@@ -39,12 +39,12 @@ class UserTest {
 
   @Test
   void shouldStripNameAndAddress() {
-    User user = User.of("  Jan Kowalski  ", VALID_EMAIL, "  Gliwice  ", "  Lipowa  ");
+    User user = User.of("  Krzysztof Ibisz  ", VALID_EMAIL, "  Radlin  ", "  Sosnowa  ");
 
     assertAll(
-        () -> assertThat(user.getName()).isEqualTo("Jan Kowalski"),
-        () -> assertThat(user.getAddress().getCity()).isEqualTo("Gliwice"),
-        () -> assertThat(user.getAddress().getStreet()).isEqualTo("Lipowa")
+        () -> assertThat(user.getName()).isEqualTo("Krzysztof Ibisz"),
+        () -> assertThat(user.getAddress().getCity()).isEqualTo("Radlin"),
+        () -> assertThat(user.getAddress().getStreet()).isEqualTo("Sosnowa")
     );
   }
 
@@ -56,9 +56,9 @@ class UserTest {
 
   @ParameterizedTest(name = "name: ''{0}'', city: ''{1}'', street: ''{2}''")
   @CsvSource({
-      "Ja,  Gliwice, Lipowa",
-      "Jan, Gl,      Lipowa",
-      "Jan, Gliwice, Li"
+      "Ja,  Radlin, Sosnowa",
+      "Jan, Ra,     Sosnowa",
+      "Jan, Radlin, So"
   })
   void shouldThrowWithFieldNameWhenValueIsTooShort(String name, String city, String street) {
     assertThatThrownBy(() -> User.of(name, VALID_EMAIL, city, street))
