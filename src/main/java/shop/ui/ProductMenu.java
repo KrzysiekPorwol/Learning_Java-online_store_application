@@ -1,10 +1,10 @@
 package shop.ui;
 
 import lombok.RequiredArgsConstructor;
-import shop.domain.ProductType;
+import shop.domain.products.ProductType;
 import shop.exception.InvalidInputException;
 import shop.exception.ShopException;
-import shop.service.ProductService;
+import shop.service.productService.ProductService;
 import shop.ui.options.ProductMenuOption;
 
 @RequiredArgsConstructor

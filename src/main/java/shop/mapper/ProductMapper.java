@@ -2,7 +2,7 @@ package shop.mapper;
 
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
-import shop.domain.Product;
+import shop.domain.products.Product;
 import shop.dto.ProductDto;
 
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
