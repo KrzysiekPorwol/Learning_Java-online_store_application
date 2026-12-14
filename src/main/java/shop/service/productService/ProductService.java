@@ -1,6 +1,6 @@
 package shop.service.productService;
 
-import shop.domain.products.ProductType;
+import shop.domain.product.ProductType;
 import shop.dto.CreateProductCommand;
 import shop.dto.ProductDto;
 

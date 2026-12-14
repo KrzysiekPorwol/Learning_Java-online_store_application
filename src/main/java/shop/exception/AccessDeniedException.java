@@ -6,7 +6,7 @@ public class AccessDeniedException extends ShopException {
   }
 
   public static AccessDeniedException notLoggedIn() {
-    return new AccessDeniedException("this option is available only to the admin, please log in");
+    return new AccessDeniedException("please log in first");
   }
 
   public static AccessDeniedException adminRequired() {

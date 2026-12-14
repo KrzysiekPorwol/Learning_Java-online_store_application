@@ -1,11 +1,10 @@
 package shop.ui;
 
 import org.junit.jupiter.api.Test;
-import shop.domain.users.Role;
+import shop.domain.user.Role;
 import shop.dto.AddressDto;
 import shop.dto.UserDto;
 import shop.exception.AccessDeniedException;
-import shop.validation.Validator;
 
 import java.util.Optional;
 

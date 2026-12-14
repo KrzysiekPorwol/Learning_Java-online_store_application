@@ -1,6 +1,7 @@
 package shop.ui;
 
 import lombok.RequiredArgsConstructor;
+import shop.domain.product.option.Cpu;
 import shop.exception.InvalidInputException;
 
 import java.math.BigDecimal;
@@ -31,4 +32,11 @@ public class ConsoleReader {
   public String readString() {
     return scanner.nextLine().trim();
   }
+
+//  public Cpu readCpu() {
+//    for (Cpu c : Cpu.values()) {
+//      System.out.println(c);
+//    }
+//    Cpu
+//  }
 }

@@ -1,6 +1,6 @@
 package shop.ui;
 
-import shop.domain.users.Role;
+import shop.domain.user.Role;
 import shop.dto.UserDto;
 import shop.exception.AccessDeniedException;
 

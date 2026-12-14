@@ -12,6 +12,7 @@ public class ShopMenu {
   private final ProductMenu productMenu;
   private final AdminMenu adminMenu;
   private final AccountMenu accountMenu;
+  private final CartMenu cartMenu;
   private final Session session;
 
   public void showMenu() {
@@ -35,8 +36,8 @@ public class ShopMenu {
     switch (option) {
       case EXIT -> System.out.println("Bye!");
       case BROWSE_PRODUCTS -> productMenu.showProductMenu();
-      case ADD_PRODUCT_TO_CART -> System.out.println("potem");
-      case SHOW_CART -> System.out.println("potem");
+      case ADD_PRODUCT_TO_CART -> cartMenu.addItemToCart();
+      case SHOW_CART -> cartMenu.showCartMenu();
       case LOG_IN -> accountMenu.login();
       case REGISTER -> accountMenu.register();
       case ADMIN_PANEL -> {

@@ -1,7 +1,7 @@
 package shop.ui;
 
 import lombok.RequiredArgsConstructor;
-import shop.domain.products.ProductType;
+import shop.domain.product.ProductType;
 import shop.dto.CreateProductCommand;
 import shop.exception.InvalidInputException;
 import shop.exception.ShopException;

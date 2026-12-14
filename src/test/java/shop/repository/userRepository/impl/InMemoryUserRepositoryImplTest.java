@@ -1,7 +1,7 @@
 package shop.repository.userRepository.impl;
 
 import org.junit.jupiter.api.Test;
-import shop.domain.users.User;
+import shop.domain.user.User;
 import shop.repository.userRepository.UserRepository;
 
 import java.util.Optional;

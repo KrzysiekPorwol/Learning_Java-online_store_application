@@ -1,7 +1,7 @@
 package shop.service.productService.impl;
 
 import lombok.RequiredArgsConstructor;
-import shop.domain.products.Product;
+import shop.domain.product.Product;
 import shop.exception.ProductNotFoundException;
 import shop.repository.productRepository.ProductRepository;
 import shop.service.productService.InventoryService;

@@ -1,6 +1,6 @@
 package shop.dto;
 
-import shop.domain.users.Role;
+import shop.domain.user.Role;
 
 public record UserDto(
     String name,

@@ -1,6 +1,6 @@
 package shop.repository.userRepository.impl;
 
-import shop.domain.users.User;
+import shop.domain.user.User;
 import shop.repository.userRepository.UserRepository;
 
 import java.util.HashMap;
