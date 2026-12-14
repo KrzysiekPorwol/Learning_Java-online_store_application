@@ -56,6 +56,7 @@ public class CartMenu {
         .orElseThrow(() -> new InvalidInputException("wrong number"));
     switch (option) {
       case ADD_PRODUCT -> addItemToCart();
+      case REMOVE_PRODUCT -> removeItemFromCart();
       case BACK -> {
       }
     }
@@ -66,6 +67,18 @@ public class CartMenu {
     for (CartMenuOption m : CartMenuOption.values()) {
       System.out.println(m.getNumber() + " | " + m.getDescription());
     }
+  }
+
+  private void removeItemFromCart() {
+    String email = session.requireLoggedIn().email();
+    CartDto cart = cartService.findByEmail(email);
+    if (cart.items().isEmpty()) {
+      System.out.println("Your cart is empty");
+      return;
+    }
+    System.out.println("Enter item number: ");
+    int index = readOptionIndex(cart.items().size());
+    cartService.removeItem(email, index);
   }
 
   void addItemToCart() {

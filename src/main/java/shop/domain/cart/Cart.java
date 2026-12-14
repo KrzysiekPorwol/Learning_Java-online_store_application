@@ -23,6 +23,10 @@ public class Cart {
     }
   }
 
+  public void removeItem(int index) {
+    cartItems.remove(index);
+  }
+
   public List<CartItem> getCartItems() {
     return List.copyOf(cartItems);
   }
@@ -31,5 +35,13 @@ public class Cart {
     return cartItems.stream()
         .map(CartItem::lineTotal)
         .reduce(BigDecimal.ZERO, BigDecimal::add);
+  }
+
+  public int quantityOf(Long productId) {
+    return cartItems.stream()
+        .filter(
+            cartItem -> cartItem.product().getId().equals(productId))
+        .mapToInt(CartItem::quantity)
+        .sum();
   }
 }

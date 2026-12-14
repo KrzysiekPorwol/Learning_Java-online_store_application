@@ -9,6 +9,7 @@ import java.util.Optional;
 @Getter
 public enum CartMenuOption {
   ADD_PRODUCT(1, "Add product"),
+  REMOVE_PRODUCT(2, "Remove product"),
   BACK(0, "Go back");
 
   private final int number;
