@@ -17,10 +17,10 @@ public class User {
   private final Role role;
 
   public static User of(String name, String email, String city, String street) {
-    return restore(name, email, city, street, Role.CUSTOMER);
+    return of(name, email, city, street, Role.CUSTOMER);
   }
 
-  public static User restore(String name, String email, String city, String street, Role role) {
+  public static User of(String name, String email, String city, String street, Role role) {
     return new User(
         Validator.validateValue(name, MIN_LENGTH, "name"),
         Validator.validateEmail(email),

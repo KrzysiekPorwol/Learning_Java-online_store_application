@@ -26,7 +26,7 @@ import java.util.Scanner;
 
 public class Shop {
 
-  private final static User ADMIN = User.restore("Admin", "Admin@Gmail.com", "Radlin", "Sosnowa", Role.ADMIN);
+  private final static User ADMIN = User.of("Admin", "Admin@Gmail.com", "Radlin", "Sosnowa", Role.ADMIN);
 
   static void main() {
 

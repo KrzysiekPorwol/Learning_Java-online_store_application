@@ -102,7 +102,7 @@ class UserServiceImplTest {
 
   @Test
   void shouldReturnUserDtoWithRoleWhenLoginSucceeds() {
-    User admin = User.restore("Krzysztof Przekot", EMAIL, "Radlin", "Sosnowa", Role.ADMIN);
+    User admin = User.of("Krzysztof Przekot", EMAIL, "Radlin", "Sosnowa", Role.ADMIN);
     when(userRepository.findByEmail(EMAIL)).thenReturn(Optional.of(admin));
 
     UserDto result = userService.login(EMAIL);

@@ -67,14 +67,14 @@ class UserTest {
 
   @ParameterizedTest(name = "restored role: {0}")
   @EnumSource(Role.class)
-  void shouldKeepRoleGivenToRestore(Role role) {
-    User user = User.restore(VALID_NAME, VALID_EMAIL, VALID_CITY, VALID_STREET, role);
+  void shouldKeepRoleGivenToOf(Role role) {
+    User user = User.of(VALID_NAME, VALID_EMAIL, VALID_CITY, VALID_STREET, role);
     assertThat(user.getRole()).isEqualTo(role);
   }
 
   @Test
   void shouldThrowWhenRestoringWithNullRole() {
-    assertThatThrownBy(() -> User.restore(VALID_NAME, VALID_EMAIL, VALID_CITY, VALID_STREET, null))
+    assertThatThrownBy(() -> User.of(VALID_NAME, VALID_EMAIL, VALID_CITY, VALID_STREET, null))
         .isInstanceOf(IllegalArgumentException.class);
   }
 }
