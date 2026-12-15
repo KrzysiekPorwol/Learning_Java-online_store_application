@@ -1,6 +1,6 @@
 package shop.repository.userRepository;
 
-import shop.domain.users.User;
+import shop.domain.user.User;
 
 import java.util.Optional;
 

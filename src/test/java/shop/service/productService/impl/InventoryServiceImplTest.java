@@ -5,12 +5,11 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import shop.domain.products.Laptop;
-import shop.domain.products.Product;
+import shop.domain.product.Laptop;
+import shop.domain.product.Product;
 import shop.exception.ProductNotFoundException;
 import shop.exception.ValidationException;
 import shop.repository.productRepository.ProductRepository;
-import shop.service.productService.impl.InventoryServiceImpl;
 
 import java.math.BigDecimal;
 import java.util.Optional;

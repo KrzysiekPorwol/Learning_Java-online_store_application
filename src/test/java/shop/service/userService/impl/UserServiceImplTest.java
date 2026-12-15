@@ -9,8 +9,8 @@ import org.mockito.Captor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import shop.domain.users.Role;
-import shop.domain.users.User;
+import shop.domain.user.Role;
+import shop.domain.user.User;
 import shop.dto.AddressDto;
 import shop.dto.CreateUserCommand;
 import shop.dto.UserDto;
@@ -102,7 +102,7 @@ class UserServiceImplTest {
 
   @Test
   void shouldReturnUserDtoWithRoleWhenLoginSucceeds() {
-    User admin = User.restore("Krzysztof Przekot", EMAIL, "Radlin", "Sosnowa", Role.ADMIN);
+    User admin = User.of("Krzysztof Przekot", EMAIL, "Radlin", "Sosnowa", Role.ADMIN);
     when(userRepository.findByEmail(EMAIL)).thenReturn(Optional.of(admin));
 
     UserDto result = userService.login(EMAIL);

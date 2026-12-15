@@ -1,7 +1,7 @@
 package shop.service.userService.impl;
 
 import lombok.RequiredArgsConstructor;
-import shop.domain.users.User;
+import shop.domain.user.User;
 import shop.dto.CreateUserCommand;
 import shop.dto.UserDto;
 import shop.exception.UserAlreadyExistsException;

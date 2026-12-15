@@ -1,7 +1,7 @@
 package shop.repository.productRepository.impl;
 
-import shop.domain.products.Product;
-import shop.domain.products.ProductType;
+import shop.domain.product.Product;
+import shop.domain.product.ProductType;
 import shop.exception.ProductNotFoundException;
 import shop.repository.productRepository.ProductRepository;
 

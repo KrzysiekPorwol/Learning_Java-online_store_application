@@ -1,6 +1,6 @@
 package shop.dto;
 
-import shop.domain.products.ProductType;
+import shop.domain.product.ProductType;
 
 import java.math.BigDecimal;
 
@@ -14,7 +14,7 @@ public record ProductDto(
 
   @Override
   public String toString() {
-    return String.format("#%-4d %-12s %-30s %10.2f zł   dostępnych: %d szt.",
+    return String.format("#%-4d %-12s %-30s %10.2f PLN   available: %d pcs",
         id, type, name, basePrice, availableItems);
   }
 }
