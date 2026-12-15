@@ -1,9 +1,9 @@
-package shop.ui;
+package shop.cli;
 
 import lombok.RequiredArgsConstructor;
 import shop.exception.InvalidInputException;
 import shop.exception.ShopException;
-import shop.ui.options.MenuOption;
+import shop.cli.options.MenuOption;
 
 @RequiredArgsConstructor
 public class ShopMenu {

@@ -1,4 +1,4 @@
-package shop.ui;
+package shop.cli;
 
 import lombok.RequiredArgsConstructor;
 import shop.domain.product.ProductType;
@@ -7,8 +7,8 @@ import shop.exception.InvalidInputException;
 import shop.exception.ShopException;
 import shop.service.productService.InventoryService;
 import shop.service.productService.ProductService;
-import shop.ui.options.AdminMenuOption;
-import shop.ui.options.EditProductOption;
+import shop.cli.options.AdminMenuOption;
+import shop.cli.options.EditProductOption;
 
 import java.math.BigDecimal;
 

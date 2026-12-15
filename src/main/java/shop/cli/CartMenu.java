@@ -1,4 +1,4 @@
-package shop.ui;
+package shop.cli;
 
 import lombok.RequiredArgsConstructor;
 import shop.domain.product.option.Accessory;
@@ -18,7 +18,7 @@ import shop.exception.InvalidInputException;
 import shop.exception.ShopException;
 import shop.service.cartService.CartService;
 import shop.service.productService.ProductService;
-import shop.ui.options.CartMenuOption;
+import shop.cli.options.CartMenuOption;
 
 import java.util.Arrays;
 import java.util.HashSet;

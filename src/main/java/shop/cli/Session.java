@@ -1,4 +1,4 @@
-package shop.ui;
+package shop.cli;
 
 import shop.domain.user.Role;
 import shop.dto.UserDto;

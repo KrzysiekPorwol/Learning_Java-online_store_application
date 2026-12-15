@@ -1,12 +1,10 @@
-package shop.ui;
+package shop.cli;
 
 import lombok.RequiredArgsConstructor;
 import shop.dto.AddressDto;
 import shop.dto.CreateUserCommand;
 import shop.dto.UserDto;
 import shop.service.userService.UserService;
-
-import java.util.Optional;
 
 @RequiredArgsConstructor
 public class AccountMenu {

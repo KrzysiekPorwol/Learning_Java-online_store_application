@@ -1,4 +1,4 @@
-package shop.ui;
+package shop.cli;
 
 import org.junit.jupiter.api.Test;
 import shop.domain.user.Role;

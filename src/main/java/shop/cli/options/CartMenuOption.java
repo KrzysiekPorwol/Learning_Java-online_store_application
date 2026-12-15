@@ -1,4 +1,4 @@
-package shop.ui.options;
+package shop.cli.options;
 
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;

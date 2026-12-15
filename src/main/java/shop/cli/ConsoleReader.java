@@ -1,7 +1,6 @@
-package shop.ui;
+package shop.cli;
 
 import lombok.RequiredArgsConstructor;
-import shop.domain.product.option.Cpu;
 import shop.exception.InvalidInputException;
 
 import java.math.BigDecimal;

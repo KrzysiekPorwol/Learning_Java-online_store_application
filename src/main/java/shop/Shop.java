@@ -18,8 +18,8 @@ import shop.service.productService.impl.InventoryServiceImpl;
 import shop.service.productService.impl.ProductServiceImpl;
 import shop.service.userService.UserService;
 import shop.service.userService.impl.UserServiceImpl;
-import shop.ui.*;
-import shop.ui.Session;
+import shop.cli.*;
+import shop.cli.Session;
 
 import java.math.BigDecimal;
 import java.util.Scanner;

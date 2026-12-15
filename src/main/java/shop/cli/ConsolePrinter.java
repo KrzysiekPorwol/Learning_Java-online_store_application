@@ -1,4 +1,4 @@
-package shop.ui;
+package shop.cli;
 
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
