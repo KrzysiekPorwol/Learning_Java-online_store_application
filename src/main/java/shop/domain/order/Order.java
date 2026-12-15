@@ -1,0 +1,36 @@
+package shop.domain.order;
+
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
+import shop.domain.user.Address;
+import shop.validation.Validator;
+
+import java.math.BigDecimal;
+import java.time.Instant;
+import java.util.List;
+
+@RequiredArgsConstructor(access = AccessLevel.PRIVATE)
+@Getter
+public class Order {
+
+  private Long id;
+  private Status status = Status.NEW;
+  private final String userEmail;
+  private final String userName;
+  private final Address address;
+  private final List<OrderLine> items;
+  private final BigDecimal totalPrice;
+  private final Instant placedAt;
+
+  public static Order of(String email, String name, Address address, List<OrderLine> items, Instant placedAt) {
+    return new Order(
+        Validator.validateEmail(email),
+        Validator.requireNonBlank(name, "user name"),
+        Validator.requireNonNull(address, "address"),
+        List.copyOf(Validator.requireNonEmptyList(items, "items")),
+        items.stream().map(OrderLine::lineTotal).reduce(BigDecimal.ZERO, BigDecimal::add),
+        Validator.requireNonNull(placedAt, "placed at")
+    );
+  }
+}
