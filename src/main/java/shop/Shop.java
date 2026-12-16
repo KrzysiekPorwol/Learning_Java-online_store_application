@@ -44,7 +44,7 @@ public class Shop {
     InventoryService inventoryService = new InventoryServiceImpl(productRepository);
     UserService userService = new UserServiceImpl(userRepository);
     CartService cartService = new CartServiceImpl(cartRepository, productRepository);
-    OrderService orderService = new OrderServiceImpl(orderRepository, userRepository, cartRepository, Clock.systemUTC());
+    OrderService orderService = new OrderServiceImpl(orderRepository, userRepository, cartRepository, inventoryService, Clock.systemUTC());
 
     userRepository.save(ADMIN);
 
