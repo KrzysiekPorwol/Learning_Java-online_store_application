@@ -33,4 +33,14 @@ public class Order {
         Validator.requireNonNull(placedAt, "placed at")
     );
   }
+
+  public void assignId(Long id) {
+    if (id == null) {
+      throw new IllegalArgumentException("id cannot be null");
+    }
+    if (this.id != null) {
+      throw new IllegalStateException("this order already has an ID");
+    }
+    this.id = id;
+  }
 }

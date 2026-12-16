@@ -1,0 +1,25 @@
+package shop.repository.orderRepository.impl;
+
+import shop.domain.order.Order;
+import shop.repository.orderRepository.OrderRepository;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.concurrent.atomic.AtomicLong;
+
+public class InMemoryOrderRepositoryImpl implements OrderRepository {
+
+  private final Map<Long, Order> orders = new HashMap<>();
+  private final AtomicLong nextId = new AtomicLong(1);
+
+  @Override
+  public void save(Order order) {
+    if (order == null) {
+      throw new IllegalArgumentException("order cannot be null");
+    }
+    if (order.getId() == null) {
+      order.assignId(nextId.getAndIncrement());
+    }
+    orders.put(order.getId(), order);
+  }
+}
