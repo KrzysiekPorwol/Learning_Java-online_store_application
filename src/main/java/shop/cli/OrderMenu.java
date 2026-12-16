@@ -2,11 +2,14 @@ package shop.cli;
 
 import lombok.RequiredArgsConstructor;
 import shop.cli.options.OrderMenuOption;
+import shop.domain.order.Order;
 import shop.dto.OrderDto;
 import shop.dto.UserDto;
 import shop.exception.InvalidInputException;
 import shop.exception.ShopException;
 import shop.service.orderService.OrderService;
+
+import java.util.List;
 
 @RequiredArgsConstructor
 public class OrderMenu {
@@ -59,5 +62,8 @@ public class OrderMenu {
   }
 
   private void showMyOrders() {
+    UserDto userDto = session.requireLoggedIn();
+    List<OrderDto> orders = orderService.findOrdersByEmail(userDto.email());
+    orders.forEach(System.out::println);
   }
 }

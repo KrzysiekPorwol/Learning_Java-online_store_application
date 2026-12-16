@@ -47,4 +47,10 @@ public class OrderServiceImpl implements OrderService {
 
     return OrderMapper.toDto(order);
   }
+
+  @Override
+  public List<OrderDto> findOrdersByEmail(String email) {
+    List<Order> orders = orderRepository.findOrdersByEmail(email);
+    return orders.stream().map(OrderMapper::toDto).toList();
+  }
 }

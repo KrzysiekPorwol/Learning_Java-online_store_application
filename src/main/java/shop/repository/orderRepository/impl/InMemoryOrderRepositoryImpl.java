@@ -4,6 +4,7 @@ import shop.domain.order.Order;
 import shop.repository.orderRepository.OrderRepository;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicLong;
 
@@ -22,4 +23,13 @@ public class InMemoryOrderRepositoryImpl implements OrderRepository {
     }
     orders.put(order.getId(), order);
   }
+
+  @Override
+  public List<Order> findOrdersByEmail(String email) {
+    return orders.values()
+        .stream()
+        .filter(order -> order.getUserEmail().equals(email))
+        .toList();
+  }
+
 }
