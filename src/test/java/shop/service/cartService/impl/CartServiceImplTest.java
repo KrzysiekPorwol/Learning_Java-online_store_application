@@ -39,7 +39,7 @@ import static org.mockito.Mockito.when;
 @ExtendWith(MockitoExtension.class)
 class CartServiceImplTest {
 
-  private static final String EMAIL = "jan@x.pl";
+  private static final String EMAIL = "krzysztof@x.pl";
   private static final Long PRODUCT_ID = 1L;
   private static final LaptopConfiguration I7_CONFIGURATION = new LaptopConfiguration(Cpu.I7, Ram.GB_16, Color.BLACK);
   private static final LaptopConfiguration I9_CONFIGURATION = new LaptopConfiguration(Cpu.I9, Ram.GB_16, Color.BLACK);

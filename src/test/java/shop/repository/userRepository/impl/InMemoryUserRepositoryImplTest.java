@@ -11,7 +11,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class InMemoryUserRepositoryImplTest {
 
-  private final static String EMAIL = "jan@x.pl";
+  private final static String EMAIL = "krzysztof@x.pl";
   private final static String UNKNOWN_EMAIL = "unknown@x.pl";
 
   private final UserRepository repository = new InMemoryUserRepositoryImpl();

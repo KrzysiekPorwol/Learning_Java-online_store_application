@@ -32,9 +32,9 @@ class UserTest {
 
   @Test
   void shouldStoreEmailInLowerCaseWithoutSurroundingSpaces() {
-    User user = User.of(VALID_NAME, "  Jan@X.PL  ", VALID_CITY, VALID_STREET);
+    User user = User.of(VALID_NAME, "  Krzysztof@X.PL  ", VALID_CITY, VALID_STREET);
 
-    assertThat(user.getEmail()).isEqualTo("jan@x.pl");
+    assertThat(user.getEmail()).isEqualTo("krzysztof@x.pl");
   }
 
   @Test
@@ -50,15 +50,15 @@ class UserTest {
 
   @Test
   void shouldThrowWhenEmailIsInvalid() {
-    assertThatThrownBy(() -> User.of(VALID_NAME, "jan@", VALID_CITY, VALID_STREET))
+    assertThatThrownBy(() -> User.of(VALID_NAME, "krzysztof@", VALID_CITY, VALID_STREET))
         .isInstanceOf(ValidationException.class);
   }
 
   @ParameterizedTest(name = "name: ''{0}'', city: ''{1}'', street: ''{2}''")
   @CsvSource({
       "Ja,  Radlin, Sosnowa",
-      "Jan, Ra,     Sosnowa",
-      "Jan, Radlin, So"
+      "Krzysztof Ibisz, Ra,     Sosnowa",
+      "Krzysztof Ibisz, Radlin, So"
   })
   void shouldThrowWithFieldNameWhenValueIsTooShort(String name, String city, String street) {
     assertThatThrownBy(() -> User.of(name, VALID_EMAIL, city, street))
