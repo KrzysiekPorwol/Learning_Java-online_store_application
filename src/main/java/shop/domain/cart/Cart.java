@@ -27,6 +27,10 @@ public class Cart {
     cartItems.remove(index);
   }
 
+  public void clearCart() {
+    cartItems.clear();
+  }
+
   public List<CartItem> getCartItems() {
     return List.copyOf(cartItems);
   }

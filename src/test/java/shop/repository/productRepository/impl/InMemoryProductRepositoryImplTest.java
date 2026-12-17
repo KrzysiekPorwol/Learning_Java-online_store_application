@@ -13,6 +13,7 @@ import java.util.List;
 import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.junit.jupiter.api.Assertions.*;
 
 class InMemoryProductRepositoryImplTest {
@@ -41,8 +42,8 @@ class InMemoryProductRepositoryImplTest {
 
   @Test
   void shouldThrowWhenSavingNull() {
-    assertThrows(IllegalArgumentException.class,
-        () -> repository.save(null));
+    assertThatThrownBy(() -> repository.save(null))
+        .isInstanceOf(IllegalArgumentException.class);
   }
 
   @Test
@@ -60,8 +61,8 @@ class InMemoryProductRepositoryImplTest {
 
   @Test
   void shouldThrowWhenDeletingProductThatDoesNotExist() {
-    assertThrows(ProductNotFoundException.class,
-        () -> repository.delete(99L));
+    assertThatThrownBy(() -> repository.delete(99L))
+        .isInstanceOf(ProductNotFoundException.class);
   }
 
   @Test
@@ -70,8 +71,8 @@ class InMemoryProductRepositoryImplTest {
 
     List<Product> products = repository.findAll();
 
-    assertThrows(UnsupportedOperationException.class,
-        () -> products.add(product));
+    assertThatThrownBy(() -> products.add(product))
+        .isInstanceOf(UnsupportedOperationException.class);
   }
 
   @Test

@@ -32,7 +32,7 @@ import static org.mockito.Mockito.when;
 @ExtendWith(MockitoExtension.class)
 class UserServiceImplTest {
 
-  private final static String EMAIL = "jan@x.pl";
+  private final static String EMAIL = "krzysztof@x.pl";
 
   @Mock
   UserRepository userRepository;
@@ -80,8 +80,8 @@ class UserServiceImplTest {
     verify(userRepository, never()).save(any());
   }
 
-  @ParameterizedTest(name = "email typed as ''{0}'' is a duplicate of jan@x.pl")
-  @ValueSource(strings = {"Jan@X.pl", "JAN@X.PL", "  jan@x.pl  "})
+  @ParameterizedTest(name = "email typed as ''{0}'' is a duplicate of krzysztof@x.pl")
+  @ValueSource(strings = {"Krzysztof@X.pl", "KRZYSZTOF@X.PL", "  krzysztof@x.pl  "})
   void shouldTreatEmailAsDuplicate(String typedEmail) {
     CreateUserCommand command = commandWithEmail(typedEmail);
     when(userRepository.existsByEmail(EMAIL)).thenReturn(true);
@@ -93,7 +93,7 @@ class UserServiceImplTest {
 
   @Test
   void shouldNotSaveWhenRegistrationDataIsInvalid() {
-    CreateUserCommand command = commandWithEmail("jan@");
+    CreateUserCommand command = commandWithEmail("krzysztof@");
 
     assertThatThrownBy(() -> userService.register(command))
         .isInstanceOf(ValidationException.class);
@@ -120,8 +120,8 @@ class UserServiceImplTest {
         .hasMessageContaining(EMAIL);
   }
 
-  @ParameterizedTest(name = "login typed as ''{0}'' finds jan@x.pl")
-  @ValueSource(strings = {"Jan@X.pl", "JAN@X.PL", "  jan@x.pl  "})
+  @ParameterizedTest(name = "login typed as ''{0}'' finds krzysztof@x.pl")
+  @ValueSource(strings = {"Krzysztof@X.pl", "KRZYSZTOF@X.PL", "  krzysztof@x.pl  "})
   void shouldFindUserWhenLoggingInWithDifferentLetterCase(String typedEmail) {
     User user = User.of("Krzysztof Ibisz", EMAIL, "Radlin", "Sosnowa");
     when(userRepository.findByEmail(EMAIL)).thenReturn(Optional.of(user));

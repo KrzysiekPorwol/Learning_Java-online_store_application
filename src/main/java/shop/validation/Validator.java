@@ -4,6 +4,7 @@ import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 import shop.exception.ValidationException;
 
+import java.util.List;
 import java.util.regex.Pattern;
 
 
@@ -48,6 +49,14 @@ public final class Validator {
     requireNonNull(value, fieldName);
     if (value.isBlank()) {
       throw ValidationException.blank(fieldName);
+    }
+    return value;
+  }
+
+  public static <T> List<T> requireNonEmptyList(List<T> value, String fieldName) {
+    requireNonNull(value, fieldName);
+    if (value.isEmpty()) {
+      throw ValidationException.empty(fieldName);
     }
     return value;
   }

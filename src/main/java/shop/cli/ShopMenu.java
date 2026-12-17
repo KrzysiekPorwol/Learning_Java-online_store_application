@@ -13,6 +13,7 @@ public class ShopMenu {
   private final AdminMenu adminMenu;
   private final AccountMenu accountMenu;
   private final CartMenu cartMenu;
+  private final OrderMenu orderMenu;
   private final Session session;
 
   public void showMenu() {
@@ -45,6 +46,7 @@ public class ShopMenu {
         adminMenu.showAdminMenu();
       }
       case LOGOUT -> accountMenu.logout();
+      case ORDERS -> orderMenu.showOrderMenu();
     }
     return option;
   }

@@ -25,4 +25,8 @@ public class ValidationException extends ShopException {
   public static ValidationException inCorrect(String fieldName) {
     return new ValidationException("Incorrect email: " + fieldName);
   }
+
+  public static ValidationException empty(String fieldName) {
+    return new ValidationException(fieldName + " cannot be empty");
+  }
 }

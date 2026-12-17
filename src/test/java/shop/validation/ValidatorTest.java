@@ -12,7 +12,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 class ValidatorTest {
 
   @ParameterizedTest(name = "valid email: ''{0}''")
-  @ValueSource(strings = {"jan@x.pl", "jan.kowalski@sklep.com.pl", "a_b+c@example.com"})
+  @ValueSource(strings = {"krzysztof@x.pl", "krzysztof.ibisz@sklep.com.pl", "a_b+c@example.com"})
   void shouldAcceptValidEmail(String email) {
     String result = Validator.validateEmail(email);
 
@@ -20,7 +20,7 @@ class ValidatorTest {
   }
 
   @ParameterizedTest(name = "invalid email: ''{0}''")
-  @ValueSource(strings = {"jan", "jan@", "@x.pl", "jan@x", "jan x@x.pl", "jan@@x.pl"})
+  @ValueSource(strings = {"krzysztof", "krzysztof@", "@x.pl", "krzysztof@x", "krzysztof x@x.pl", "krzysztof@@x.pl"})
   void shouldRejectInvalidEmail(String email) {
     assertThatThrownBy(() -> Validator.validateEmail(email))
         .isInstanceOf(ValidationException.class)
@@ -38,9 +38,9 @@ class ValidatorTest {
 
   @Test
   void shouldReturnEmailInLowerCaseWithoutSurroundingSpaces() {
-    String result = Validator.validateEmail("  Jan@X.PL  ");
+    String result = Validator.validateEmail("  Krzysztof@X.PL  ");
 
-    assertThat(result).isEqualTo("jan@x.pl");
+    assertThat(result).isEqualTo("krzysztof@x.pl");
   }
 
   @Test

@@ -15,6 +15,7 @@ public enum MenuOption {
   REGISTER(5, "Register account"),
   ADMIN_PANEL(6, "Admin panel"),
   LOGOUT(7, "Logout"),
+  ORDERS(8, "Orders"),
   EXIT(0, "Exit");
 
   private final int number;

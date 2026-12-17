@@ -7,10 +7,10 @@ import org.junit.jupiter.params.provider.ValueSource;
 
 import java.math.BigDecimal;
 
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class ProductTest {
   @Test
@@ -28,35 +28,35 @@ class ProductTest {
 
   @Test
   void shouldThrowWhenNameIsNull() {
-    assertThrows(IllegalArgumentException.class,
-        () -> Laptop.of(null, new BigDecimal("10"), 1));
+    assertThatThrownBy(() -> Laptop.of(null, new BigDecimal("10"), 1))
+        .isInstanceOf(IllegalArgumentException.class);
   }
 
   @Test
   void shouldThrowWhenBasePriceIsNull() {
-    assertThrows(IllegalArgumentException.class,
-        () -> Laptop.of("Laptop", null, 1));
+    assertThatThrownBy(() -> Laptop.of("Laptop", null, 1))
+        .isInstanceOf(IllegalArgumentException.class);
   }
 
   @ParameterizedTest(name = "blank name: ''{0}'' - is rejected")
   @ValueSource(strings = {"    ", ""})
   void shouldThrowWhenNameIsBlank(String invalidName) {
-    assertThrows(ValidationException.class,
-        () -> Laptop.of(invalidName, new BigDecimal("10"), 1));
+    assertThatThrownBy(() -> Laptop.of(invalidName, new BigDecimal("10"), 1))
+        .isInstanceOf(ValidationException.class);
   }
 
   @ParameterizedTest(name = "Available Items: ''{0}'' - is Negative Number")
   @ValueSource(ints = {-1, -1241251252,})
   void shouldThrowWhenAvailableItemsIsNegativeNumber(int invalidNumber) {
-    assertThrows(ValidationException.class,
-        () -> Laptop.of("Laptop", new BigDecimal("10"), invalidNumber));
+    assertThatThrownBy(() -> Laptop.of("Laptop", new BigDecimal("10"), invalidNumber))
+        .isInstanceOf(ValidationException.class);
   }
 
   @ParameterizedTest(name = "base price: {0} - is rejected")
   @ValueSource(strings = {"0", "-0.01", "-100"})
   void shouldThrowWhenBasePriceIsNotPositive(String invalidPrice) {
-    assertThrows(ValidationException.class,
-        () -> Laptop.of("Laptop", new BigDecimal(invalidPrice), 1));
+    assertThatThrownBy(() -> Laptop.of("Laptop", new BigDecimal(invalidPrice), 1))
+        .isInstanceOf(ValidationException.class);
   }
 
   @ParameterizedTest(name = "base price: {0} - is rejected")
@@ -64,8 +64,8 @@ class ProductTest {
   void shouldThrowWhenNewBasePriceIsNotPositive(String invalidPrice) {
     Product laptop = Laptop.of("Good name", new BigDecimal("100"), 1);
 
-    assertThrows(ValidationException.class,
-        () -> laptop.changeBasePrice(new BigDecimal(invalidPrice)));
+    assertThatThrownBy(() -> laptop.changeBasePrice(new BigDecimal(invalidPrice)))
+        .isInstanceOf(ValidationException.class);
   }
 
   @ParameterizedTest(name = "Available Items: ''{0}'' - is Negative Number")
@@ -73,16 +73,16 @@ class ProductTest {
   void shouldThrowWhenNewAvailableItemsIsNegativeNumber(int invalidNumber) {
     Product laptop = Laptop.of("Good name", new BigDecimal("100"), 1);
 
-    assertThrows(ValidationException.class,
-        () -> laptop.changeAvailableItems(invalidNumber));
+    assertThatThrownBy(() -> laptop.changeAvailableItems(invalidNumber))
+        .isInstanceOf(ValidationException.class);
   }
 
 
   @ParameterizedTest(name = "name: ''{0}'' - is too short")
   @ValueSource(strings = {"TV", "  TV  "})
   void shouldThrowWhenNameIsTooShort(String shortName) {
-    assertThrows(ValidationException.class,
-        () -> Laptop.of(shortName, new BigDecimal("10"), 1));
+    assertThatThrownBy(() -> Laptop.of(shortName, new BigDecimal("10"), 1))
+        .isInstanceOf(ValidationException.class);
   }
 
   @ParameterizedTest(name = "name: ''{0}'' - is too short")
@@ -90,8 +90,8 @@ class ProductTest {
   void shouldThrowWhenNewNameIsTooShort(String shortName) {
     Product laptop = Laptop.of("Good name", new BigDecimal("10"), 1);
 
-    assertThrows(ValidationException.class,
-        () -> laptop.changeName(shortName));
+    assertThatThrownBy(() -> laptop.changeName(shortName))
+        .isInstanceOf(ValidationException.class);
   }
 
   @Test

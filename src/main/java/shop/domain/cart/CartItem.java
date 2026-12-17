@@ -30,9 +30,12 @@ public record CartItem(Product product, ProductConfiguration productConfiguratio
     return product().getId().equals(other.product().getId()) && productConfiguration().equals(other.productConfiguration());
   }
 
+  public BigDecimal unitPrice() {
+    return product.getBasePrice().add(productConfiguration.surcharge());
+  }
+
   public BigDecimal lineTotal() {
-    BigDecimal unitPrice = product.getBasePrice().add(productConfiguration.surcharge());
-    return unitPrice.multiply(BigDecimal.valueOf(quantity));
+    return unitPrice().multiply(BigDecimal.valueOf(quantity));
   }
 
 }
