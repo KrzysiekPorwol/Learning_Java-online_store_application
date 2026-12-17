@@ -2,9 +2,11 @@ package shop.mapper;
 
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
+import shop.domain.user.Address;
 import shop.domain.user.User;
 import shop.dto.AddressDto;
 import shop.dto.UserDto;
+import shop.repository.json.UserJson;
 
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 public final class UserMapper {
@@ -15,6 +17,26 @@ public final class UserMapper {
         user.getEmail(),
         new AddressDto(user.getAddress().getCity(), user.getAddress().getStreet()),
         user.getRole());
+  }
+
+  public static UserJson toJson(User user) {
+    return new UserJson(
+        user.getName(),
+        user.getEmail(),
+        user.getAddress().getCity(),
+        user.getAddress().getStreet(),
+        user.getRole()
+    );
+  }
+
+  public static User fromJson(UserJson userJson) {
+    return User.of(
+        userJson.name(),
+        userJson.email(),
+        userJson.city(),
+        userJson.street(),
+        userJson.role()
+    );
   }
 
 }

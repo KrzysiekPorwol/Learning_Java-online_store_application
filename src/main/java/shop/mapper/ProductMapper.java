@@ -7,7 +7,7 @@ import shop.domain.product.Laptop;
 import shop.domain.product.Product;
 import shop.domain.product.Smartphone;
 import shop.dto.ProductDto;
-import shop.repository.productRepository.json.ProductJson;
+import shop.repository.json.ProductJson;
 
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 public final class ProductMapper {

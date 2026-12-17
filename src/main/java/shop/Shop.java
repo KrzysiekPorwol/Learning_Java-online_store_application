@@ -13,6 +13,7 @@ import shop.repository.productRepository.ProductRepository;
 import shop.repository.productRepository.impl.JsonProductRepositoryImpl;
 import shop.repository.userRepository.UserRepository;
 import shop.repository.userRepository.impl.InMemoryUserRepositoryImpl;
+import shop.repository.userRepository.impl.JsonUserRepositoryImpl;
 import shop.service.cartService.CartService;
 import shop.service.cartService.impl.CartServiceImpl;
 import shop.service.orderService.OrderService;
@@ -46,7 +47,7 @@ public class Shop {
   static void main() {
 
     ProductRepository productRepository = new JsonProductRepositoryImpl(PATH_PRODUCTS, MAPPER);
-    UserRepository userRepository = new InMemoryUserRepositoryImpl();
+    UserRepository userRepository = new JsonUserRepositoryImpl(PATH_USERS, MAPPER);
     CartRepository cartRepository = new InMemoryCartRepositoryImpl();
     OrderRepository orderRepository = new InMemoryOrderRepositoryImpl();
 

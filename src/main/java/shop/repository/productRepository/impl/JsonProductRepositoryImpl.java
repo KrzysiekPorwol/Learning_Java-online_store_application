@@ -5,7 +5,7 @@ import shop.domain.product.ProductType;
 import shop.exception.ProductNotFoundException;
 import shop.mapper.ProductMapper;
 import shop.repository.productRepository.ProductRepository;
-import shop.repository.productRepository.json.ProductJson;
+import shop.repository.json.ProductJson;
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.json.JsonMapper;
 
@@ -41,9 +41,7 @@ public class JsonProductRepositoryImpl implements ProductRepository {
       product.assignId(nextId.getAndIncrement());
     }
     products.put(product.getId(), product);
-    try {
       writeToFile();
-    } catch ()
   }
 
   @Override

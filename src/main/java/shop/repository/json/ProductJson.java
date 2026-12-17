@@ -1,4 +1,4 @@
-package shop.repository.productRepository.json;
+package shop.repository.json;
 
 import shop.domain.product.ProductType;
 
