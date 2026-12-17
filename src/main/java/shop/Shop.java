@@ -1,5 +1,6 @@
 package shop;
 
+import shop.cli.*;
 import shop.domain.product.ProductType;
 import shop.domain.user.Role;
 import shop.domain.user.User;
@@ -9,7 +10,7 @@ import shop.repository.cartRepository.impl.InMemoryCartRepositoryImpl;
 import shop.repository.orderRepository.OrderRepository;
 import shop.repository.orderRepository.impl.InMemoryOrderRepositoryImpl;
 import shop.repository.productRepository.ProductRepository;
-import shop.repository.productRepository.impl.InMemoryProductRepositoryImpl;
+import shop.repository.productRepository.impl.JsonProductRepositoryImpl;
 import shop.repository.userRepository.UserRepository;
 import shop.repository.userRepository.impl.InMemoryUserRepositoryImpl;
 import shop.service.cartService.CartService;
@@ -22,10 +23,11 @@ import shop.service.productService.impl.InventoryServiceImpl;
 import shop.service.productService.impl.ProductServiceImpl;
 import shop.service.userService.UserService;
 import shop.service.userService.impl.UserServiceImpl;
-import shop.cli.*;
-import shop.cli.Session;
+import tools.jackson.databind.SerializationFeature;
+import tools.jackson.databind.json.JsonMapper;
 
 import java.math.BigDecimal;
+import java.nio.file.Path;
 import java.time.Clock;
 import java.util.Scanner;
 
@@ -33,12 +35,21 @@ public class Shop {
 
   private final static User ADMIN = User.of("Admin", "Admin@Gmail.com", "Radlin", "Sosnowa", Role.ADMIN);
 
+  private final static Path PATH_PRODUCTS = Path.of("data", "products.json");
+  private final static Path PATH_ORDERS = Path.of("data", "orders.json");
+  private final static Path PATH_USERS = Path.of("data", "users.json");
+
+  private final static JsonMapper MAPPER = JsonMapper.builder()
+      .enable(SerializationFeature.INDENT_OUTPUT)
+        .build();
+
   static void main() {
 
-    ProductRepository productRepository = new InMemoryProductRepositoryImpl();
+    ProductRepository productRepository = new JsonProductRepositoryImpl(PATH_PRODUCTS, MAPPER);
     UserRepository userRepository = new InMemoryUserRepositoryImpl();
     CartRepository cartRepository = new InMemoryCartRepositoryImpl();
     OrderRepository orderRepository = new InMemoryOrderRepositoryImpl();
+
 
     ProductService productService = new ProductServiceImpl(productRepository);
     InventoryService inventoryService = new InventoryServiceImpl(productRepository);
@@ -50,11 +61,12 @@ public class Shop {
 
     Session session = new Session();
 
-    addSampleProducts(productService);
+    if (productService.findAll().isEmpty()) {
+      addSampleProducts(productService);
+    }
 
     Scanner scanner = new Scanner(System.in);
     ConsoleReader consoleReader = new ConsoleReader(scanner);
-
 
     ProductMenu productMenu = new ProductMenu(consoleReader, productService);
     AdminMenu adminMenu = new AdminMenu(consoleReader, productService, inventoryService);
@@ -68,7 +80,6 @@ public class Shop {
     shopMenu.showMenu();
   }
 
-  // dane naa czas kiedy nie ma json/do pliku itd
   private static void addSampleProducts(ProductService productService) {
     productService.add(new CreateProductCommand(ProductType.LAPTOP, "Lenovo ThinkPad T14", new BigDecimal("4999.00"), 10));
     productService.add(new CreateProductCommand(ProductType.LAPTOP, "MacBook Air M3", new BigDecimal("5499.00"), 5));
