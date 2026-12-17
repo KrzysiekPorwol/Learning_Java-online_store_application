@@ -11,8 +11,8 @@ import java.time.Instant;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.junit.jupiter.api.Assertions.assertAll;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class InMemoryOrderRepositoryImplTest {
 
@@ -50,7 +50,8 @@ class InMemoryOrderRepositoryImplTest {
 
   @Test
   void shouldThrowWhenSavingNull() {
-    assertThrows(IllegalArgumentException.class, () -> repository.save(null));
+    assertThatThrownBy(() -> repository.save(null))
+        .isInstanceOf(IllegalArgumentException.class);
   }
 
   @Test

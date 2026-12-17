@@ -11,7 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 @Slf4j
 class OrderTest {
@@ -43,7 +43,8 @@ class OrderTest {
   @Test
   void shouldThrowWhenListOrderLineIsEmpty() {
 
-    assertThrows(ValidationException.class, () -> Order.of(EMAIL, NAME, ADDRESS, List.of(), PLACED_AT));
+    assertThatThrownBy(() -> Order.of(EMAIL, NAME, ADDRESS, List.of(), PLACED_AT))
+        .isInstanceOf(ValidationException.class);
   }
 
   @Test
