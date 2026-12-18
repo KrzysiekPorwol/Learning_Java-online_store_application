@@ -13,14 +13,14 @@ import tools.jackson.databind.json.JsonMapper;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
 
 public class JsonOrderRepositoryImpl implements OrderRepository {
 
-  private final Map<Long, Order> orders = new HashMap<>();
+  private final Map<Long, Order> orders = new ConcurrentHashMap<>();
   private final AtomicLong nextId = new AtomicLong(1);
   private final Path path;
   private final JsonMapper jsonMapper;
@@ -32,7 +32,7 @@ public class JsonOrderRepositoryImpl implements OrderRepository {
   }
 
   @Override
-  public void save(Order order) {
+  public synchronized void save(Order order) {
     if (order == null) {
       throw new IllegalArgumentException("order cannot be null");
     }
@@ -56,7 +56,6 @@ public class JsonOrderRepositoryImpl implements OrderRepository {
       Files.createDirectories(path.getParent());
     } catch (IOException e) {
       throw PersistenceException.createDir();
-
     }
     List<OrderJson> orderJsons = orders.values().stream().map(OrderMapper::toJson).toList();
     try {

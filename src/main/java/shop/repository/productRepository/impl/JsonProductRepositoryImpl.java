@@ -15,15 +15,15 @@ import tools.jackson.databind.json.JsonMapper;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
 
 public class JsonProductRepositoryImpl implements ProductRepository {
 
-  private final Map<Long, Product> products = new HashMap<>();
+  private final Map<Long, Product> products = new ConcurrentHashMap<>();
   private final AtomicLong nextId = new AtomicLong(1);
   private final Path path;
   private final JsonMapper jsonMapper;
@@ -35,7 +35,7 @@ public class JsonProductRepositoryImpl implements ProductRepository {
   }
 
   @Override
-  public void save(Product product) {
+  public synchronized void save(Product product) {
     if (product == null) {
       throw new IllegalArgumentException("product cannot be null");
     }
@@ -47,7 +47,7 @@ public class JsonProductRepositoryImpl implements ProductRepository {
   }
 
   @Override
-  public void delete(Long id) {
+  public synchronized void delete(Long id) {
     if (products.get(id) != null) {
       products.remove(id);
       writeToFile();
@@ -80,12 +80,10 @@ public class JsonProductRepositoryImpl implements ProductRepository {
       Files.createDirectories(path.getParent());
     } catch (IOException e) {
       throw PersistenceException.createDir();
-
     }
     List<ProductJson> productJsons = products.values().stream().map(ProductMapper::toJson).toList();
     try {
       jsonMapper.writeValue(path, productJsons);
-
     } catch (JacksonIOException e) {
       throw PersistenceException.writeFile("products");
     }
@@ -98,11 +96,9 @@ public class JsonProductRepositoryImpl implements ProductRepository {
     List<ProductJson> productJsons;
     try {
       //TypeReference - informacja do jacksonaze w pliku jest lista obiektów okreslona w typie zmiennej
-      productJsons = jsonMapper.readValue(path, new TypeReference<>() {
-      });
+      productJsons = jsonMapper.readValue(path, new TypeReference<>() {});
     } catch (JacksonException e) {
       throw PersistenceException.readFile("products");
-
     }
     List<Product> productsFromJson = productJsons.stream().map(ProductMapper::fromJson).toList();
     productsFromJson.forEach(product -> products.put(product.getId(), product));
