@@ -2,6 +2,7 @@ package shop.cli;
 
 import lombok.RequiredArgsConstructor;
 import shop.exception.InvalidInputException;
+import shop.exception.PersistenceException;
 import shop.exception.ShopException;
 import shop.cli.options.MenuOption;
 
@@ -25,7 +26,7 @@ public class ShopMenu {
         if (choice == MenuOption.EXIT) {
           repeat = false;
         }
-      } catch (ShopException e) {
+      } catch (ShopException | PersistenceException e) {
         System.out.println(e.getMessage());
       }
     } while (repeat);

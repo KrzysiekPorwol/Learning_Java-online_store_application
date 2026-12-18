@@ -34,6 +34,14 @@ public class Order {
     );
   }
 
+  public static Order restore(Long id, Status status, String email, String name, Address address,
+      List<OrderLine> items, BigDecimal totalPrice, Instant placedAt) {
+    Order order = new Order(email, name, address, List.copyOf(items), totalPrice, placedAt);
+    order.assignId(id);
+    order.status = status;
+    return order;
+  }
+
   public void assignId(Long id) {
     if (id == null) {
       throw new IllegalArgumentException("id cannot be null");
