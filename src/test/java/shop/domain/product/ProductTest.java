@@ -77,7 +77,6 @@ class ProductTest {
         .isInstanceOf(ValidationException.class);
   }
 
-
   @ParameterizedTest(name = "name: ''{0}'' - is too short")
   @ValueSource(strings = {"TV", "  TV  "})
   void shouldThrowWhenNameIsTooShort(String shortName) {

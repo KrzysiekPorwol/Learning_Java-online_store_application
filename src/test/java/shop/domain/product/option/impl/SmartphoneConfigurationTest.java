@@ -38,5 +38,4 @@ class SmartphoneConfigurationTest {
 
     assertEquals(smartphoneConfiguration, smartphoneConfiguration2);
   }
-
 }

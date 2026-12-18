@@ -27,7 +27,7 @@ public record OrderLine(
         cartItem.productConfiguration().description(),
         cartItem.unitPrice(),
         cartItem.quantity()
-        );
+    );
   }
 
   public BigDecimal lineTotal() {

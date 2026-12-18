@@ -15,7 +15,7 @@ public class InMemoryCartRepositoryImpl implements CartRepository {
 
   @Override
   public Optional<Cart> findByEmail(String email) {
-   return Optional.ofNullable(carts.get(email));
+    return Optional.ofNullable(carts.get(email));
   }
 
   @Override

@@ -69,4 +69,3 @@ class InventoryServiceImplTest {
     assertThat(product.getAvailableItems()).isEqualTo(5);
   }
 }
-

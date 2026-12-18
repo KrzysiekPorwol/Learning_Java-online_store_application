@@ -2,7 +2,6 @@ package shop.mapper;
 
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
-import shop.domain.user.Address;
 import shop.domain.user.User;
 import shop.dto.AddressDto;
 import shop.dto.UserDto;
@@ -38,5 +37,4 @@ public final class UserMapper {
         userJson.role()
     );
   }
-
 }

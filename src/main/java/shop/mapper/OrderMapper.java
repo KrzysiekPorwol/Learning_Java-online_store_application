@@ -21,7 +21,7 @@ public final class OrderMapper {
         order.getItems(),
         order.getTotalPrice(),
         order.getPlacedAt()
-        );
+    );
   }
 
   public static OrderJson toJson(Order order) {

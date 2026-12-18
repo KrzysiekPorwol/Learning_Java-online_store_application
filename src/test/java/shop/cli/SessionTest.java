@@ -30,7 +30,6 @@ class SessionTest {
 
   @Test
   void shouldHaveNoLoggedUserAtStart() {
-
     Optional<UserDto> result = session.getLoggedUser();
 
     assertThat(result).isEqualTo(Optional.empty());
@@ -38,7 +37,6 @@ class SessionTest {
 
   @Test
   void shouldReturnLoggedUserAfterLogin() {
-
     session.login(VALID_USER_DTO);
     Optional<UserDto> result = session.getLoggedUser();
 

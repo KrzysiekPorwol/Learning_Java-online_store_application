@@ -42,7 +42,6 @@ class OrderTest {
 
   @Test
   void shouldThrowWhenListOrderLineIsEmpty() {
-
     assertThatThrownBy(() -> Order.of(EMAIL, NAME, ADDRESS, List.of(), PLACED_AT))
         .isInstanceOf(ValidationException.class);
   }
@@ -56,6 +55,4 @@ class OrderTest {
 
     assertThat(order.getItems()).isEqualTo(List.of(LAPTOP_LINE));
   }
-
 }
-

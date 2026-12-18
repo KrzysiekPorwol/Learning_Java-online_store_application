@@ -4,7 +4,6 @@ import lombok.RequiredArgsConstructor;
 import shop.domain.cart.Cart;
 import shop.domain.order.Order;
 import shop.domain.order.OrderLine;
-import shop.domain.user.Address;
 import shop.domain.user.User;
 import shop.dto.OrderDto;
 import shop.exception.EmptyCartException;

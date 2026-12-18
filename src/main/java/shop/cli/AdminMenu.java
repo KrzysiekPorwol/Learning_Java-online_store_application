@@ -12,7 +12,6 @@ import shop.cli.options.EditProductOption;
 
 import java.math.BigDecimal;
 
-
 @RequiredArgsConstructor
 public class AdminMenu {
   private final ConsoleReader consoleReader;

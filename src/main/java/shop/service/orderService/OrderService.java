@@ -1,6 +1,5 @@
 package shop.service.orderService;
 
-import shop.domain.order.Order;
 import shop.dto.OrderDto;
 
 import java.util.List;

@@ -10,4 +10,3 @@ public interface OrderRepository {
 
   List<Order> findOrdersByEmail(String email);
 }
-

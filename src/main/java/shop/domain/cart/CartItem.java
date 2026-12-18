@@ -37,5 +37,4 @@ public record CartItem(Product product, ProductConfiguration productConfiguratio
   public BigDecimal lineTotal() {
     return unitPrice().multiply(BigDecimal.valueOf(quantity));
   }
-
 }

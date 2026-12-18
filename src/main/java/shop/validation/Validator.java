@@ -7,7 +7,6 @@ import shop.exception.ValidationException;
 import java.util.List;
 import java.util.regex.Pattern;
 
-
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 public final class Validator {
 

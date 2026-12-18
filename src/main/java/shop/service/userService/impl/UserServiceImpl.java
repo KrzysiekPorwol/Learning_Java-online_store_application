@@ -27,7 +27,7 @@ public class UserServiceImpl implements UserService {
 
   @Override
   public UserDto login(String email) {
-   String validEmail = Validator.validateEmail(email);
+    String validEmail = Validator.validateEmail(email);
     User user = userRepository.findByEmail(validEmail).orElseThrow(
         () -> new UserNotFoundException(email)
     );

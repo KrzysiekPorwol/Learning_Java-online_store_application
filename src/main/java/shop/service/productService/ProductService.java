@@ -22,5 +22,4 @@ public interface ProductService {
   ProductDto findById(Long id);
 
   List<ProductDto> findByType(ProductType productType);
-
 }
