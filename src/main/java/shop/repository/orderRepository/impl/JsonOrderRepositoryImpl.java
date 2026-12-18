@@ -1,17 +1,16 @@
 package shop.repository.orderRepository.impl;
 
 import shop.domain.order.Order;
-import shop.domain.product.Product;
+import shop.exception.PersistenceException;
 import shop.mapper.OrderMapper;
-import shop.mapper.ProductMapper;
 import shop.repository.json.OrderJson;
-import shop.repository.json.ProductJson;
 import shop.repository.orderRepository.OrderRepository;
+import tools.jackson.core.JacksonException;
+import tools.jackson.core.exc.JacksonIOException;
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.json.JsonMapper;
 
 import java.io.IOException;
-import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.HashMap;
@@ -55,22 +54,30 @@ public class JsonOrderRepositoryImpl implements OrderRepository {
   private void writeToFile() {
     try {
       Files.createDirectories(path.getParent());
-      // narazie lapanie wyjatku na pałe zeby działało
     } catch (IOException e) {
-      throw new UncheckedIOException(e);
+      throw PersistenceException.createDir();
+
     }
     List<OrderJson> orderJsons = orders.values().stream().map(OrderMapper::toJson).toList();
-    jsonMapper.writeValue(path, orderJsons);
+    try {
+      jsonMapper.writeValue(path, orderJsons);
+    } catch (JacksonIOException e) {
+      throw PersistenceException.writeFile("orders");
+    }
   }
 
   private void readFromFile() {
     if (Files.notExists(path)) {
       return;
     }
-    List<OrderJson> orderJsons = jsonMapper.readValue(path, new TypeReference<List<OrderJson>>() {});
+    List<OrderJson> orderJsons;
+    try {
+      orderJsons = jsonMapper.readValue(path, new TypeReference<List<OrderJson>>() {});
+    } catch (JacksonException e) {
+      throw PersistenceException.readFile("orders");
+    }
     List<Order> ordersFromJson = orderJsons.stream().map(OrderMapper::fromJson).toList();
     ordersFromJson.forEach(order -> orders.put(order.getId(), order));
-
     nextId.set(ordersFromJson.stream().mapToLong(Order::getId).max().orElse(0) + 1);
   }
 }

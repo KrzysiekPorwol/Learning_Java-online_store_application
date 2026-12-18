@@ -1,14 +1,16 @@
 package shop.repository.userRepository.impl;
 
 import shop.domain.user.User;
+import shop.exception.PersistenceException;
 import shop.mapper.UserMapper;
 import shop.repository.json.UserJson;
 import shop.repository.userRepository.UserRepository;
+import tools.jackson.core.JacksonException;
+import tools.jackson.core.exc.JacksonIOException;
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.json.JsonMapper;
 
 import java.io.IOException;
-import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.HashMap;
@@ -51,19 +53,27 @@ public class JsonUserRepositoryImpl implements UserRepository {
   private void writeToFile() {
     try {
       Files.createDirectories(path.getParent());
-//      narazie lapanie wyjatku na pałe zeby działało
     } catch (IOException e) {
-      throw new UncheckedIOException(e);
+      throw PersistenceException.createDir();
     }
     List<UserJson> userJsons = users.values().stream().map(UserMapper::toJson).toList();
-    jsonMapper.writeValue(path, userJsons);
+    try {
+      jsonMapper.writeValue(path, userJsons);
+    } catch (JacksonIOException e) {
+      throw PersistenceException.writeFile("users");
+    }
   }
 
   private void readFromFile() {
     if (Files.notExists(path)) {
       return;
     }
-    List<UserJson> userJsons = jsonMapper.readValue(path, new TypeReference<>() {});
+    List<UserJson> userJsons;
+    try {
+      userJsons = jsonMapper.readValue(path, new TypeReference<>() {});
+    } catch (JacksonException e) {
+      throw PersistenceException.readFile("users");
+    }
     List<User> usersFromJson = userJsons.stream().map(UserMapper::fromJson).toList();
     usersFromJson.forEach(user -> users.put(user.getEmail(), user));
   }

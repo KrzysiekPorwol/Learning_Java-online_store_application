@@ -5,6 +5,7 @@ import shop.domain.product.ProductType;
 import shop.domain.user.Role;
 import shop.domain.user.User;
 import shop.dto.CreateProductCommand;
+import shop.exception.PersistenceException;
 import shop.repository.cartRepository.CartRepository;
 import shop.repository.cartRepository.impl.InMemoryCartRepositoryImpl;
 import shop.repository.orderRepository.OrderRepository;
@@ -42,15 +43,24 @@ public class Shop {
 
   private final static JsonMapper MAPPER = JsonMapper.builder()
       .enable(SerializationFeature.INDENT_OUTPUT)
-        .build();
+      .build();
 
   static void main() {
 
-    ProductRepository productRepository = new JsonProductRepositoryImpl(PATH_PRODUCTS, MAPPER);
-    UserRepository userRepository = new JsonUserRepositoryImpl(PATH_USERS, MAPPER);
-    OrderRepository orderRepository = new JsonOrderRepositoryImpl(PATH_ORDERS, MAPPER);
-    CartRepository cartRepository = new InMemoryCartRepositoryImpl();
+    ProductRepository productRepository;
+    UserRepository userRepository;
+    OrderRepository orderRepository;
+    CartRepository cartRepository;
 
+    try {
+      productRepository = new JsonProductRepositoryImpl(PATH_PRODUCTS, MAPPER);
+      userRepository = new JsonUserRepositoryImpl(PATH_USERS, MAPPER);
+      orderRepository = new JsonOrderRepositoryImpl(PATH_ORDERS, MAPPER);
+      cartRepository = new InMemoryCartRepositoryImpl();
+    } catch (PersistenceException e) {
+      System.err.println(e.getMessage());
+      return;
+    }
 
     ProductService productService = new ProductServiceImpl(productRepository);
     InventoryService inventoryService = new InventoryServiceImpl(productRepository);
@@ -58,12 +68,16 @@ public class Shop {
     CartService cartService = new CartServiceImpl(cartRepository, productRepository);
     OrderService orderService = new OrderServiceImpl(orderRepository, userRepository, cartRepository, inventoryService, Clock.systemUTC());
 
-    userRepository.save(ADMIN);
-
     Session session = new Session();
 
-    if (productService.findAll().isEmpty()) {
-      addSampleProducts(productService);
+    try {
+      userRepository.save(ADMIN);
+      if (productService.findAll().isEmpty()) {
+        addSampleProducts(productService);
+      }
+    } catch (PersistenceException e) {
+      System.err.println(e.getMessage());
+      return;
     }
 
     Scanner scanner = new Scanner(System.in);

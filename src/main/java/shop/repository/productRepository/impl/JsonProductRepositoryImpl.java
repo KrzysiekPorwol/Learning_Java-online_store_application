@@ -2,15 +2,17 @@ package shop.repository.productRepository.impl;
 
 import shop.domain.product.Product;
 import shop.domain.product.ProductType;
+import shop.exception.PersistenceException;
 import shop.exception.ProductNotFoundException;
 import shop.mapper.ProductMapper;
 import shop.repository.productRepository.ProductRepository;
 import shop.repository.json.ProductJson;
+import tools.jackson.core.JacksonException;
+import tools.jackson.core.exc.JacksonIOException;
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.json.JsonMapper;
 
 import java.io.IOException;
-import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.HashMap;
@@ -41,7 +43,7 @@ public class JsonProductRepositoryImpl implements ProductRepository {
       product.assignId(nextId.getAndIncrement());
     }
     products.put(product.getId(), product);
-      writeToFile();
+    writeToFile();
   }
 
   @Override
@@ -76,23 +78,34 @@ public class JsonProductRepositoryImpl implements ProductRepository {
   private void writeToFile() {
     try {
       Files.createDirectories(path.getParent());
-      // narazie lapanie wyjatku na pałe zeby działało
     } catch (IOException e) {
-      throw new UncheckedIOException(e);
+      throw PersistenceException.createDir();
+
     }
     List<ProductJson> productJsons = products.values().stream().map(ProductMapper::toJson).toList();
-    jsonMapper.writeValue(path, productJsons);
+    try {
+      jsonMapper.writeValue(path, productJsons);
+
+    } catch (JacksonIOException e) {
+      throw PersistenceException.writeFile("products");
+    }
   }
 
   private void readFromFile() {
     if (Files.notExists(path)) {
       return;
     }
-    //TypeReference - informacja do jacksonaze w pliku jest lista obiektów okreslona w typie zmiennej
-    List<ProductJson> productJsons = jsonMapper.readValue(path, new TypeReference<>() {});
+    List<ProductJson> productJsons;
+    try {
+      //TypeReference - informacja do jacksonaze w pliku jest lista obiektów okreslona w typie zmiennej
+      productJsons = jsonMapper.readValue(path, new TypeReference<>() {
+      });
+    } catch (JacksonException e) {
+      throw PersistenceException.readFile("products");
+
+    }
     List<Product> productsFromJson = productJsons.stream().map(ProductMapper::fromJson).toList();
     productsFromJson.forEach(product -> products.put(product.getId(), product));
-
     nextId.set(productsFromJson.stream().mapToLong(Product::getId).max().orElse(0) + 1);
   }
 }
