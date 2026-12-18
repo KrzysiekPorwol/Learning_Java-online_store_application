@@ -15,5 +15,4 @@ public record ElectronicConfiguration() implements ProductConfiguration {
   public String description() {
     return "Configuration: not applicable";
   }
-
 }

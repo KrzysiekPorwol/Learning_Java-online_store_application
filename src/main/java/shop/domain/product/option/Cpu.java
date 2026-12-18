@@ -1,6 +1,5 @@
 package shop.domain.product.option;
 
-
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 

@@ -11,4 +11,3 @@ public class Smartphone extends Product {
     return new Smartphone(name, basePrice, availableItems);
   }
 }
-

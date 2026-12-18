@@ -12,7 +12,6 @@ public class AccountMenu {
   private final UserService userService;
   private final Session session;
 
-
   void login() {
     System.out.println("Enter your email address: ");
     String email = consoleReader.readString();

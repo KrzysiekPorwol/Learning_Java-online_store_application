@@ -1,6 +1,5 @@
 package shop.domain.product;
 
-
 import java.math.BigDecimal;
 
 public class Laptop extends Product {

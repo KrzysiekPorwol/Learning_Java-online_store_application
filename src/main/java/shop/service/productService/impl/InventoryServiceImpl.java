@@ -1,7 +1,6 @@
 package shop.service.productService.impl;
 
 import lombok.RequiredArgsConstructor;
-import shop.domain.cart.CartItem;
 import shop.domain.order.OrderLine;
 import shop.domain.product.Product;
 import shop.exception.OutOfStockException;
@@ -49,4 +48,3 @@ public class InventoryServiceImpl implements InventoryService {
             () -> new ProductNotFoundException(productId));
   }
 }
-

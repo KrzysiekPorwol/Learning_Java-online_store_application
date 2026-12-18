@@ -13,7 +13,6 @@ public class ProductMenu {
   private final ConsoleReader consoleReader;
   private final ProductService productService;
 
-
   public void showProductMenu() {
     boolean repeat = true;
     do {

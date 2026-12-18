@@ -13,7 +13,6 @@ public enum Accessory {
   CHARGER("Charger", new BigDecimal("99")),
   PROTECTIVE_GLASS("Protective glass", new BigDecimal("49"));
 
-
   private final String label;
   private final BigDecimal surcharge;
 }

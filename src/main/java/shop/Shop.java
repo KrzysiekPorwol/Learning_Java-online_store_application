@@ -9,7 +9,6 @@ import shop.exception.PersistenceException;
 import shop.repository.cartRepository.CartRepository;
 import shop.repository.cartRepository.impl.InMemoryCartRepositoryImpl;
 import shop.repository.orderRepository.OrderRepository;
-import shop.repository.orderRepository.impl.InMemoryOrderRepositoryImpl;
 import shop.repository.orderRepository.impl.JsonOrderRepositoryImpl;
 import shop.repository.productRepository.ProductRepository;
 import shop.repository.productRepository.impl.JsonProductRepositoryImpl;
@@ -46,7 +45,6 @@ public class Shop {
       .build();
 
   static void main() {
-
     ProductRepository productRepository;
     UserRepository userRepository;
     OrderRepository orderRepository;

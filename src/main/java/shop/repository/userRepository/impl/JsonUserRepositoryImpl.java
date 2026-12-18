@@ -13,14 +13,14 @@ import tools.jackson.databind.json.JsonMapper;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class JsonUserRepositoryImpl implements UserRepository {
 
-  private final Map<String, User> users = new HashMap<>();
+  private final Map<String, User> users = new ConcurrentHashMap<>();
   private final Path path;
   private final JsonMapper jsonMapper;
 
@@ -30,9 +30,8 @@ public class JsonUserRepositoryImpl implements UserRepository {
     readFromFile();
   }
 
-
   @Override
-  public void save(User user) {
+  public synchronized void save(User user) {
     if (user == null) {
       throw new IllegalArgumentException("User cannot be null");
     }
