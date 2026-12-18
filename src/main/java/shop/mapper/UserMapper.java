@@ -6,6 +6,7 @@ import shop.domain.user.Address;
 import shop.domain.user.User;
 import shop.dto.AddressDto;
 import shop.dto.UserDto;
+import shop.repository.json.AddressJson;
 import shop.repository.json.UserJson;
 
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
@@ -23,8 +24,7 @@ public final class UserMapper {
     return new UserJson(
         user.getName(),
         user.getEmail(),
-        user.getAddress().getCity(),
-        user.getAddress().getStreet(),
+        new AddressJson(user.getAddress().getCity(), user.getAddress().getStreet()),
         user.getRole()
     );
   }
@@ -33,8 +33,8 @@ public final class UserMapper {
     return User.of(
         userJson.name(),
         userJson.email(),
-        userJson.city(),
-        userJson.street(),
+        userJson.address().city(),
+        userJson.address().street(),
         userJson.role()
     );
   }

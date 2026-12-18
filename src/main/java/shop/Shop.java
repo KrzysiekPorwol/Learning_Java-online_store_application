@@ -9,10 +9,10 @@ import shop.repository.cartRepository.CartRepository;
 import shop.repository.cartRepository.impl.InMemoryCartRepositoryImpl;
 import shop.repository.orderRepository.OrderRepository;
 import shop.repository.orderRepository.impl.InMemoryOrderRepositoryImpl;
+import shop.repository.orderRepository.impl.JsonOrderRepositoryImpl;
 import shop.repository.productRepository.ProductRepository;
 import shop.repository.productRepository.impl.JsonProductRepositoryImpl;
 import shop.repository.userRepository.UserRepository;
-import shop.repository.userRepository.impl.InMemoryUserRepositoryImpl;
 import shop.repository.userRepository.impl.JsonUserRepositoryImpl;
 import shop.service.cartService.CartService;
 import shop.service.cartService.impl.CartServiceImpl;
@@ -48,8 +48,8 @@ public class Shop {
 
     ProductRepository productRepository = new JsonProductRepositoryImpl(PATH_PRODUCTS, MAPPER);
     UserRepository userRepository = new JsonUserRepositoryImpl(PATH_USERS, MAPPER);
+    OrderRepository orderRepository = new JsonOrderRepositoryImpl(PATH_ORDERS, MAPPER);
     CartRepository cartRepository = new InMemoryCartRepositoryImpl();
-    OrderRepository orderRepository = new InMemoryOrderRepositoryImpl();
 
 
     ProductService productService = new ProductServiceImpl(productRepository);
