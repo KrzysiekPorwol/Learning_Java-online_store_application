@@ -2,11 +2,13 @@ package shop.mapper;
 
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
+import shop.domain.order.Invoice;
 import shop.domain.order.Order;
 import shop.domain.order.OrderLine;
 import shop.domain.user.Address;
 import shop.dto.OrderDto;
 import shop.repository.json.AddressJson;
+import shop.repository.json.InvoiceJson;
 import shop.repository.json.OrderJson;
 import shop.repository.json.OrderLineJson;
 
@@ -21,7 +23,8 @@ public final class OrderMapper {
         order.getItems(),
         order.getTotalPrice(),
         order.getStatus(),
-        order.getPlacedAt()
+        order.getPlacedAt(),
+        order.getInvoice()
     );
   }
 
@@ -34,7 +37,8 @@ public final class OrderMapper {
         new AddressJson(order.getAddress().getCity(), order.getAddress().getStreet()),
         toOrderLineJson(order.getItems()),
         order.getTotalPrice(),
-        order.getPlacedAt()
+        order.getPlacedAt(),
+        toInvoiceJson(order.getInvoice())
     );
   }
 
@@ -47,8 +51,23 @@ public final class OrderMapper {
         new Address(orderJson.address().city(), orderJson.address().street()),
         fromOrderLineJson(orderJson.items()),
         orderJson.totalPrice(),
-        orderJson.placedAt()
+        orderJson.placedAt(),
+        fromInvoiceJson(orderJson.invoice())
     );
+  }
+
+  private static InvoiceJson toInvoiceJson(Invoice invoice) {
+    if (invoice == null) {
+      return null;
+    }
+    return new InvoiceJson(invoice.id(), invoice.dateOfIssue());
+  }
+
+  private static Invoice fromInvoiceJson(InvoiceJson invoiceJson) {
+    if (invoiceJson == null) {
+      return null;
+    }
+    return new Invoice(invoiceJson.id(), invoiceJson.dateOfIssue());
   }
 
   private static List<OrderLine> fromOrderLineJson(List<OrderLineJson> orderLinesJson) {

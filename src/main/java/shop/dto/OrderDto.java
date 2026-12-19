@@ -1,5 +1,6 @@
 package shop.dto;
 
+import shop.domain.order.Invoice;
 import shop.domain.order.OrderLine;
 import shop.domain.order.Status;
 
@@ -14,7 +15,8 @@ public record OrderDto(
     List<OrderLine> items,
     BigDecimal totalPrice,
     Status status,
-    Instant placedAt
+    Instant placedAt,
+    Invoice invoice
 ) {
 
   private static final DateTimeFormatter DATE_FORMAT =
@@ -22,7 +24,12 @@ public record OrderDto(
 
   @Override
   public String toString() {
-    return String.format("%s   %-20s %10.2f PLN   %s",
+    String order = String.format("%s   %-20s %10.2f PLN   %s",
         DATE_FORMAT.format(placedAt), userName, totalPrice, status.getDescription());
+    if (invoice == null) {
+      return order;
+    }
+    return order + String.format("%n    Invoice %s, issued %s",
+        invoice.id(), DATE_FORMAT.format(invoice.dateOfIssue()));
   }
 }

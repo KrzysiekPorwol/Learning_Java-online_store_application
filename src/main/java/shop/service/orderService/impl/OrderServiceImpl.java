@@ -61,6 +61,7 @@ public class OrderServiceImpl implements OrderService {
     orders.forEach(order -> {
       order.changeStatus(Status.PROCESSING);
       order.changeStatus(Status.COMPLETED);
+      order.issueAnInvoice(Instant.now(clock));
       orderRepository.save(order);
     });
 

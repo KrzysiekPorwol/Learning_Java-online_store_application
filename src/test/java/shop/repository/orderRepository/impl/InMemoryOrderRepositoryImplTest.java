@@ -102,11 +102,5 @@ class InMemoryOrderRepositoryImplTest {
     List<Order> result = repository.findNewOrders();
 
     assertThat(result).isEqualTo(List.of(orderWithStatusNew));
-
   }
 }
-
-//@Override
-//public List<Order> findNewOrders() {
-//  return orders.values().stream().filter(order -> order.getStatus().equals(Status.NEW)).toList();
-//}

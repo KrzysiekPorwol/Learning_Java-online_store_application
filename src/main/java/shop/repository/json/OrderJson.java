@@ -14,6 +14,7 @@ public record OrderJson(
     AddressJson address,
     List<OrderLineJson> items,
     BigDecimal totalPrice,
-    Instant placedAt
+    Instant placedAt,
+    InvoiceJson invoice
 ) {
 }

@@ -10,6 +10,7 @@ import shop.validation.Validator;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
+import java.util.UUID;
 
 @RequiredArgsConstructor(access = AccessLevel.PRIVATE)
 @Getter
@@ -23,6 +24,7 @@ public class Order {
   private final List<OrderLine> items;
   private final BigDecimal totalPrice;
   private final Instant placedAt;
+  private Invoice invoice;
 
   public static Order of(String email, String name, Address address, List<OrderLine> items, Instant placedAt) {
     return new Order(
@@ -36,10 +38,11 @@ public class Order {
   }
 
   public static Order restore(Long id, Status status, String email, String name, Address address,
-      List<OrderLine> items, BigDecimal totalPrice, Instant placedAt) {
+      List<OrderLine> items, BigDecimal totalPrice, Instant placedAt, Invoice invoice) {
     Order order = new Order(email, name, address, List.copyOf(items), totalPrice, placedAt);
     order.assignId(id);
     order.status = status;
+    order.invoice = invoice;
     return order;
   }
 
@@ -61,5 +64,15 @@ public class Order {
       throw new InvalidStatusException("cannot change from " + status + " to " + newStatus);
     }
     status = newStatus;
+  }
+
+  public void issueAnInvoice(Instant dateOfIssue) {
+    if (status != Status.COMPLETED) {
+      throw new InvalidStatusException("cannot issue an invoice for an order with status " + status);
+    }
+    if (invoice != null) {
+      throw new IllegalStateException("this order already has an invoice");
+    }
+    invoice = new Invoice(UUID.randomUUID(), Validator.requireNonNull(dateOfIssue, "date of issue"));
   }
 }
