@@ -9,4 +9,6 @@ public interface OrderService {
   OrderDto placeOrder(String email);
 
   List<OrderDto> findOrdersByEmail(String email);
+
+  List<OrderDto> processOrders();
 }

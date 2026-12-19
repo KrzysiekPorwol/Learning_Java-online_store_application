@@ -3,20 +3,24 @@ package shop.cli;
 import lombok.RequiredArgsConstructor;
 import shop.domain.product.ProductType;
 import shop.dto.CreateProductCommand;
+import shop.dto.OrderDto;
 import shop.exception.InvalidInputException;
 import shop.exception.ShopException;
+import shop.service.orderService.OrderService;
 import shop.service.productService.InventoryService;
 import shop.service.productService.ProductService;
 import shop.cli.options.AdminMenuOption;
 import shop.cli.options.EditProductOption;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 @RequiredArgsConstructor
 public class AdminMenu {
   private final ConsoleReader consoleReader;
   private final ProductService productService;
   private final InventoryService inventoryService;
+  private final OrderService orderService;
 
   public void showAdminMenu() {
     boolean repeat = true;
@@ -41,9 +45,20 @@ public class AdminMenu {
       case ADD_PRODUCT -> addProduct();
       case EDIT_PRODUCT -> editProduct();
       case REMOVE_PRODUCT ->  removeProduct();
+      case PROCESS_ORDERS -> processOrders();
       case BACK -> {}
     }
     return option;
+  }
+
+  private void processOrders() {
+    List<OrderDto> processedOrders = orderService.processOrders();
+    if (processedOrders.isEmpty()) {
+      System.out.println("No new orders to process.");
+      return;
+    }
+    processedOrders.forEach(System.out::println);
+    System.out.println("Processed orders: " + processedOrders.size());
   }
 
   private void printAdminMenu() {

@@ -7,7 +7,6 @@ import java.time.Instant;
 import java.util.List;
 
 public record OrderJson(
-
     Long id,
     Status status,
     String userEmail,

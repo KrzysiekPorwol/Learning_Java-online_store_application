@@ -9,4 +9,6 @@ public interface OrderRepository {
   void save(Order order);
 
   List<Order> findOrdersByEmail(String email);
+
+  List<Order> findNewOrders();
 }

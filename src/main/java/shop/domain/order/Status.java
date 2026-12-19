@@ -12,4 +12,12 @@ public enum Status {
   FAILED("Order rejected.");
 
   private final String description;
+
+  public boolean canMoveTo(Status next) {
+    return switch (this) {
+      case NEW -> next == PROCESSING;
+      case PROCESSING -> next == COMPLETED || next == FAILED;
+      case COMPLETED, FAILED -> false;
+    };
+  }
 }

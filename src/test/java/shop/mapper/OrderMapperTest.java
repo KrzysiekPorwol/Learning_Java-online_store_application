@@ -3,6 +3,7 @@ package shop.mapper;
 import org.junit.jupiter.api.Test;
 import shop.domain.order.Order;
 import shop.domain.order.OrderLine;
+import shop.domain.order.Status;
 import shop.domain.user.Address;
 import shop.dto.OrderDto;
 
@@ -30,6 +31,7 @@ class OrderMapperTest {
         () -> assertThat(dto.userName()).isEqualTo("Krzysztof Ibisz"),
         () -> assertThat(dto.items()).containsExactly(LINE),
         () -> assertThat(dto.totalPrice()).isEqualByComparingTo("10600"),
+        () -> assertThat(dto.status()).isEqualTo(Status.NEW),
         () -> assertThat(dto.placedAt()).isEqualTo(PLACED_AT)
     );
   }

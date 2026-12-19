@@ -4,6 +4,7 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import shop.domain.user.Address;
+import shop.exception.InvalidStatusException;
 import shop.validation.Validator;
 
 import java.math.BigDecimal;
@@ -50,5 +51,15 @@ public class Order {
       throw new IllegalStateException("this order already has an ID");
     }
     this.id = id;
+  }
+
+  public void changeStatus(Status newStatus) {
+    if (newStatus == null) {
+      throw new IllegalArgumentException("status cannot be null");
+    }
+    if (!status.canMoveTo(newStatus)) {
+      throw new InvalidStatusException("cannot change from " + status + " to " + newStatus);
+    }
+    status = newStatus;
   }
 }

@@ -20,6 +20,7 @@ public final class OrderMapper {
         order.getUserName(),
         order.getItems(),
         order.getTotalPrice(),
+        order.getStatus(),
         order.getPlacedAt()
     );
   }

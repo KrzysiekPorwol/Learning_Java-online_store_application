@@ -1,6 +1,7 @@
 package shop.dto;
 
 import shop.domain.order.OrderLine;
+import shop.domain.order.Status;
 
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -12,6 +13,7 @@ public record OrderDto(
     String userName,
     List<OrderLine> items,
     BigDecimal totalPrice,
+    Status status,
     Instant placedAt
 ) {
 
@@ -20,6 +22,7 @@ public record OrderDto(
 
   @Override
   public String toString() {
-    return String.format("%s   %-20s %10.2f PLN", DATE_FORMAT.format(placedAt), userName, totalPrice);
+    return String.format("%s   %-20s %10.2f PLN   %s",
+        DATE_FORMAT.format(placedAt), userName, totalPrice, status.getDescription());
   }
 }

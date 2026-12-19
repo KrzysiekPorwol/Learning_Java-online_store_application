@@ -82,7 +82,7 @@ public class Shop {
     ConsoleReader consoleReader = new ConsoleReader(scanner);
 
     ProductMenu productMenu = new ProductMenu(consoleReader, productService);
-    AdminMenu adminMenu = new AdminMenu(consoleReader, productService, inventoryService);
+    AdminMenu adminMenu = new AdminMenu(consoleReader, productService, inventoryService, orderService);
     AccountMenu accountMenu = new AccountMenu(consoleReader, userService, session);
     CartMenu cartMenu = new CartMenu(consoleReader, session, cartService, productService);
     OrderMenu orderMenu = new OrderMenu(consoleReader, session, orderService);

@@ -1,6 +1,7 @@
 package shop.repository.orderRepository.impl;
 
 import shop.domain.order.Order;
+import shop.domain.order.Status;
 import shop.repository.orderRepository.OrderRepository;
 
 import java.util.HashMap;
@@ -22,6 +23,11 @@ public class InMemoryOrderRepositoryImpl implements OrderRepository {
       order.assignId(nextId.getAndIncrement());
     }
     orders.put(order.getId(), order);
+  }
+
+  @Override
+  public List<Order> findNewOrders() {
+    return orders.values().stream().filter(order -> order.getStatus().equals(Status.NEW)).toList();
   }
 
   @Override
