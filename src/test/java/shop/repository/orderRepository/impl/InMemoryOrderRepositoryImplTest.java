@@ -1,8 +1,10 @@
 package shop.repository.orderRepository.impl;
 
 import org.junit.jupiter.api.Test;
+import org.mockito.internal.matchers.Or;
 import shop.domain.order.Order;
 import shop.domain.order.OrderLine;
+import shop.domain.order.Status;
 import shop.domain.user.Address;
 import shop.repository.orderRepository.OrderRepository;
 
@@ -85,4 +87,26 @@ class InMemoryOrderRepositoryImplTest {
     return Order.of(email, "Krzysztof Ibisz", new Address("Radlin", "Sosnowa"), List.of(line),
         Instant.parse("2026-12-16T10:00:00Z"));
   }
+
+  @Test
+  void shouldReturnOnlyOrdersWithStatusNew() {
+    Order orderWithStatusNew = orderOf(KRZYSZTOF_EMAIL);
+    Order orderWithStatusCompleted = orderOf(MAKS_EMAIL);
+
+    orderWithStatusCompleted.changeStatus(Status.PROCESSING);
+    orderWithStatusCompleted.changeStatus(Status.COMPLETED);
+
+    repository.save(orderWithStatusNew);
+    repository.save(orderWithStatusCompleted);
+
+    List<Order> result = repository.findNewOrders();
+
+    assertThat(result).isEqualTo(List.of(orderWithStatusNew));
+
+  }
 }
+
+//@Override
+//public List<Order> findNewOrders() {
+//  return orders.values().stream().filter(order -> order.getStatus().equals(Status.NEW)).toList();
+//}
