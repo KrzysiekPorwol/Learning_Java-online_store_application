@@ -3,6 +3,7 @@ package shop.service.orderService;
 import shop.dto.OrderDto;
 
 import java.util.List;
+import java.util.concurrent.CompletableFuture;
 
 public interface OrderService {
 
@@ -10,5 +11,5 @@ public interface OrderService {
 
   List<OrderDto> findOrdersByEmail(String email);
 
-  List<OrderDto> processOrders();
+  List<CompletableFuture<OrderDto>> processOrders();
 }

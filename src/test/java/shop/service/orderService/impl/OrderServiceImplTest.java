@@ -20,12 +20,11 @@ import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneOffset;
 import java.util.List;
+import java.util.concurrent.CompletableFuture;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.never;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 class OrderServiceImplTest {
@@ -59,18 +58,20 @@ class OrderServiceImplTest {
   void shouldCompleteAndSaveAllNewOrders() {
     when(orderRepository.findNewOrders()).thenReturn(List.of(firstOrder, secondOrder));
 
-    List<OrderDto> result = orderService.processOrders();
+    List<OrderDto> result = orderService.processOrders().stream()
+        .map(CompletableFuture::join)
+        .toList();
 
     assertThat(result).extracting(OrderDto::status).containsExactly(Status.COMPLETED, Status.COMPLETED);
-    verify(orderRepository).save(firstOrder);
-    verify(orderRepository).save(secondOrder);
+    verify(orderRepository, times(2)).save(firstOrder);
+    verify(orderRepository, times(2)).save(secondOrder);
   }
 
   @Test
   void shouldReturnEmptyListAndSaveNothingWhenThereAreNoNewOrders() {
     when(orderRepository.findNewOrders()).thenReturn(List.of());
 
-    List<OrderDto> result = orderService.processOrders();
+    List<CompletableFuture<OrderDto>> result = orderService.processOrders();
 
     assertThat(result).isEmpty();
     verify(orderRepository, never()).save(any());
@@ -80,7 +81,9 @@ class OrderServiceImplTest {
   void shouldIssueInvoiceWithCurrentDateWhenOrderIsProcessed() {
     when(orderRepository.findNewOrders()).thenReturn(List.of(firstOrder));
 
-    List<OrderDto> result = orderService.processOrders();
+    List<OrderDto> result = orderService.processOrders().stream()
+        .map(CompletableFuture::join)
+        .toList();
 
     assertThat(result.getFirst().invoice().id()).isNotNull();
     assertThat(result.getFirst().invoice().dateOfIssue()).isEqualTo(NOW);

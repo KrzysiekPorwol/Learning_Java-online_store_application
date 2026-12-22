@@ -14,6 +14,7 @@ import shop.cli.options.EditProductOption;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.concurrent.CompletableFuture;
 
 @RequiredArgsConstructor
 public class AdminMenu {
@@ -52,7 +53,9 @@ public class AdminMenu {
   }
 
   private void processOrders() {
-    List<OrderDto> processedOrders = orderService.processOrders();
+    List<OrderDto> processedOrders = orderService.processOrders().stream()
+        .map(CompletableFuture::join)
+        .toList();
     if (processedOrders.isEmpty()) {
       System.out.println("No new orders to process.");
       return;
