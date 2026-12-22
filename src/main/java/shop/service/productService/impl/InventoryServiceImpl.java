@@ -9,6 +9,8 @@ import shop.repository.productRepository.ProductRepository;
 import shop.service.productService.InventoryService;
 
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 @RequiredArgsConstructor
 public class InventoryServiceImpl implements InventoryService {
@@ -24,20 +26,28 @@ public class InventoryServiceImpl implements InventoryService {
 
   @Override
   public synchronized void reserve(List<OrderLine> lines) {
-    lines.forEach(this::checkAvailability);
-    lines.forEach(this::decreaseStock);
+    Map<Long, Integer> totalQuantities = lines.stream()
+        .collect(Collectors.groupingBy(
+            OrderLine::productId,
+            Collectors.summingInt(OrderLine::quantity)));
+
+    totalQuantities.forEach((productId, quantity) -> checkAvailability(productId, quantity));
+    totalQuantities.forEach((productId, quantity) -> decreaseStock(productId, quantity));
   }
 
-  private void checkAvailability(OrderLine line) {
-    Product product = getProduct(line.productId());
-    if (line.quantity() > product.getAvailableItems()) {
-      throw new OutOfStockException(product.getName(), line.quantity(), product.getAvailableItems());
+  private void checkAvailability(Long productId, int requestedQuantity) {
+    Product product = getProduct(productId);
+    int availableItems = product.getAvailableItems();
+    if (requestedQuantity > availableItems) {
+      throw new OutOfStockException(product.getName(), requestedQuantity, availableItems);
     }
   }
 
-  private void decreaseStock(OrderLine line) {
-    Product product = getProduct(line.productId());
-    product.changeAvailableItems(product.getAvailableItems() - line.quantity());
+  private void decreaseStock(Long productId, int requestedQuantity) {
+    Product product = getProduct(productId);
+    int currentStock = product.getAvailableItems();
+    int newStock = currentStock - requestedQuantity;
+    product.changeAvailableItems(newStock);
     productRepository.save(product);
   }
 
