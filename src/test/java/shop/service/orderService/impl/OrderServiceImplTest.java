@@ -75,4 +75,14 @@ class OrderServiceImplTest {
     assertThat(result).isEmpty();
     verify(orderRepository, never()).save(any());
   }
+
+  @Test
+  void shouldIssueInvoiceWithCurrentDateWhenOrderIsProcessed() {
+    when(orderRepository.findNewOrders()).thenReturn(List.of(firstOrder));
+
+    List<OrderDto> result = orderService.processOrders();
+
+    assertThat(result.getFirst().invoice().id()).isNotNull();
+    assertThat(result.getFirst().invoice().dateOfIssue()).isEqualTo(NOW);
+  }
 }

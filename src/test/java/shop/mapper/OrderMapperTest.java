@@ -6,6 +6,7 @@ import shop.domain.order.OrderLine;
 import shop.domain.order.Status;
 import shop.domain.user.Address;
 import shop.dto.OrderDto;
+import shop.repository.json.OrderJson;
 
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -34,5 +35,29 @@ class OrderMapperTest {
         () -> assertThat(dto.status()).isEqualTo(Status.NEW),
         () -> assertThat(dto.placedAt()).isEqualTo(PLACED_AT)
     );
+  }
+
+  @Test
+  void shouldKeepInvoiceWhenMappedToJsonAndBack() {
+    order.assignId(1L);
+    order.changeStatus(Status.PROCESSING);
+    order.changeStatus(Status.COMPLETED);
+    order.issueAnInvoice(PLACED_AT);
+
+    OrderJson json = OrderMapper.toJson(order);
+    Order restored = OrderMapper.fromJson(json);
+
+    assertThat(restored.getInvoice()).isNotNull().isEqualTo(order.getInvoice());
+  }
+
+  @Test
+  void shouldHaveNoInvoiceWhenNewOrderIsMappedToJsonAndBack() {
+    order.assignId(1L);
+
+    OrderJson json = OrderMapper.toJson(order);
+    Order restored = OrderMapper.fromJson(json);
+
+    assertThat(json.invoice()).isNull();
+    assertThat(restored.getInvoice()).isNull();
   }
 }
