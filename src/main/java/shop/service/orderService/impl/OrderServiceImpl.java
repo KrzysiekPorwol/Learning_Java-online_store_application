@@ -19,6 +19,7 @@ import shop.service.productService.InventoryService;
 import java.time.Clock;
 import java.time.Instant;
 import java.util.List;
+import java.util.concurrent.CompletableFuture;
 
 @RequiredArgsConstructor
 public class OrderServiceImpl implements OrderService {
@@ -55,16 +56,21 @@ public class OrderServiceImpl implements OrderService {
   }
 
   @Override
-  public List<OrderDto> processOrders() {
+  public List<CompletableFuture<OrderDto>> processOrders() {
     List<Order> orders = orderRepository.findNewOrders();
 
     orders.forEach(order -> {
       order.changeStatus(Status.PROCESSING);
-      order.changeStatus(Status.COMPLETED);
-      order.issueAnInvoice(Instant.now(clock));
       orderRepository.save(order);
     });
 
-    return orders.stream().map(OrderMapper::toDto).toList();
+    return orders.stream()
+        .map(order -> CompletableFuture.supplyAsync(() -> {
+          order.changeStatus(Status.COMPLETED);
+          order.issueAnInvoice(Instant.now(clock));
+          orderRepository.save(order);
+          return OrderMapper.toDto(order);
+        }))
+        .toList();
   }
 }
