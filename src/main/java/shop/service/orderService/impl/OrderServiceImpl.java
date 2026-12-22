@@ -4,6 +4,7 @@ import lombok.RequiredArgsConstructor;
 import shop.domain.cart.Cart;
 import shop.domain.order.Order;
 import shop.domain.order.OrderLine;
+import shop.domain.order.Status;
 import shop.domain.user.User;
 import shop.dto.OrderDto;
 import shop.exception.EmptyCartException;
@@ -50,6 +51,20 @@ public class OrderServiceImpl implements OrderService {
   @Override
   public List<OrderDto> findOrdersByEmail(String email) {
     List<Order> orders = orderRepository.findOrdersByEmail(email);
+    return orders.stream().map(OrderMapper::toDto).toList();
+  }
+
+  @Override
+  public List<OrderDto> processOrders() {
+    List<Order> orders = orderRepository.findNewOrders();
+
+    orders.forEach(order -> {
+      order.changeStatus(Status.PROCESSING);
+      order.changeStatus(Status.COMPLETED);
+      order.issueAnInvoice(Instant.now(clock));
+      orderRepository.save(order);
+    });
+
     return orders.stream().map(OrderMapper::toDto).toList();
   }
 }

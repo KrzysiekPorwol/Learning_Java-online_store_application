@@ -1,6 +1,7 @@
 package shop.repository.orderRepository.impl;
 
 import shop.domain.order.Order;
+import shop.domain.order.Status;
 import shop.exception.PersistenceException;
 import shop.mapper.OrderMapper;
 import shop.repository.json.OrderJson;
@@ -49,6 +50,11 @@ public class JsonOrderRepositoryImpl implements OrderRepository {
         .stream()
         .filter(order -> order.getUserEmail().equals(email))
         .toList();
+  }
+
+  @Override
+  public List<Order> findNewOrders() {
+    return orders.values().stream().filter(order -> order.getStatus().equals(Status.NEW)).toList();
   }
 
   private void writeToFile() {

@@ -3,6 +3,7 @@ package shop.domain.order;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Test;
 import shop.domain.user.Address;
+import shop.exception.InvalidStatusException;
 import shop.exception.ValidationException;
 
 import java.math.BigDecimal;
@@ -54,5 +55,47 @@ class OrderTest {
     lines.add(PHONE_LINE);
 
     assertThat(order.getItems()).isEqualTo(List.of(LAPTOP_LINE));
+  }
+
+  @Test
+  void shouldMoveFromNewToProcessing() {
+    Order order = Order.of(EMAIL, NAME, ADDRESS, List.of(LAPTOP_LINE), PLACED_AT);
+
+    order.changeStatus(Status.PROCESSING);
+
+    assertThat(order.getStatus()).isEqualTo(Status.PROCESSING);
+  }
+
+  @Test
+  void shouldThrowWhenMovingFromCompletedToNew() {
+    Order order = Order.of(EMAIL, NAME, ADDRESS, List.of(LAPTOP_LINE), PLACED_AT);
+    order.changeStatus(Status.PROCESSING);
+    order.changeStatus(Status.COMPLETED);
+
+    assertThatThrownBy(() -> order.changeStatus(Status.NEW))
+        .isInstanceOf(InvalidStatusException.class);
+    assertThat(order.getStatus()).isEqualTo(Status.COMPLETED);
+  }
+
+  @Test
+  void shouldThrowWhenIssuingInvoiceForNewOrder() {
+    Order order = Order.of(EMAIL, NAME, ADDRESS, List.of(LAPTOP_LINE), PLACED_AT);
+
+    assertThatThrownBy(() -> order.issueAnInvoice(PLACED_AT))
+        .isInstanceOf(InvalidStatusException.class);
+    assertThat(order.getInvoice()).isNull();
+  }
+
+  @Test
+  void shouldThrowAndKeepFirstInvoiceWhenIssuingSecondOne() {
+    Order order = Order.of(EMAIL, NAME, ADDRESS, List.of(LAPTOP_LINE), PLACED_AT);
+    order.changeStatus(Status.PROCESSING);
+    order.changeStatus(Status.COMPLETED);
+    order.issueAnInvoice(PLACED_AT);
+    Invoice firstInvoice = order.getInvoice();
+
+    assertThatThrownBy(() -> order.issueAnInvoice(PLACED_AT))
+        .isInstanceOf(IllegalStateException.class);
+    assertThat(order.getInvoice()).isEqualTo(firstInvoice);
   }
 }

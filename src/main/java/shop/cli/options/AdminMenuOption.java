@@ -11,6 +11,7 @@ public enum AdminMenuOption {
   ADD_PRODUCT(1, "Add product"),
   EDIT_PRODUCT(2, "Edit product"),
   REMOVE_PRODUCT(3, "Remove product"),
+  PROCESS_ORDERS(4, "Process orders"),
   BACK(0, "Go back");
 
   private final int number;

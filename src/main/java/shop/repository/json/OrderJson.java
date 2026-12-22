@@ -7,7 +7,6 @@ import java.time.Instant;
 import java.util.List;
 
 public record OrderJson(
-
     Long id,
     Status status,
     String userEmail,
@@ -15,6 +14,7 @@ public record OrderJson(
     AddressJson address,
     List<OrderLineJson> items,
     BigDecimal totalPrice,
-    Instant placedAt
+    Instant placedAt,
+    InvoiceJson invoice
 ) {
 }
