@@ -7,6 +7,12 @@ import java.math.RoundingMode;
 import java.util.Comparator;
 import java.util.List;
 
+/**
+ * Percentage discount that depends on the value of the purchase.
+ *
+ * <p>Discounts do not add up: if more than one tier matches, only the one with the highest
+ * percent applies. The order of the tiers on the list does not matter.
+ */
 @RequiredArgsConstructor
 public class TieredDiscountPolicy implements DiscountPolicy {
 
