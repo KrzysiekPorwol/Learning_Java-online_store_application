@@ -192,6 +192,10 @@ public class CartMenu {
       return;
     }
     cartDto.items().forEach(System.out::println);
+    if (cartDto.discount().signum() > 0) {
+      System.out.printf("SUBTOTAL: %.2f PLN%n", cartDto.subtotal());
+      System.out.printf("DISCOUNT: -%.2f PLN%n", cartDto.discount());
+    }
     System.out.printf("TOTAL: %.2f PLN%n", cartDto.total());
   }
 

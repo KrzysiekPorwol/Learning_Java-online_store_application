@@ -26,13 +26,14 @@ public class Order {
   private final Instant placedAt;
   private Invoice invoice;
 
-  public static Order of(String email, String name, Address address, List<OrderLine> items, Instant placedAt) {
+  public static Order of(String email, String name, Address address, List<OrderLine> items,
+      BigDecimal totalPrice, Instant placedAt) {
     return new Order(
         Validator.validateEmail(email),
         Validator.requireNonBlank(name, "user name"),
         Validator.requireNonNull(address, "address"),
         List.copyOf(Validator.requireNonEmptyList(items, "items")),
-        items.stream().map(OrderLine::lineTotal).reduce(BigDecimal.ZERO, BigDecimal::add),
+        Validator.requireGreaterThan(totalPrice, BigDecimal.ZERO, "total price"),
         Validator.requireNonNull(placedAt, "placed at")
     );
   }

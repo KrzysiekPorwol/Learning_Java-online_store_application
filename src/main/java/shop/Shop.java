@@ -16,6 +16,9 @@ import shop.repository.userRepository.UserRepository;
 import shop.repository.userRepository.impl.JsonUserRepositoryImpl;
 import shop.service.cartService.CartService;
 import shop.service.cartService.impl.CartServiceImpl;
+import shop.service.discount.DiscountPolicy;
+import shop.service.discount.DiscountTier;
+import shop.service.discount.TieredDiscountPolicy;
 import shop.service.orderService.OrderService;
 import shop.service.orderService.impl.OrderServiceImpl;
 import shop.service.productService.InventoryService;
@@ -30,6 +33,7 @@ import tools.jackson.databind.json.JsonMapper;
 import java.math.BigDecimal;
 import java.nio.file.Path;
 import java.time.Clock;
+import java.util.List;
 import java.util.Scanner;
 
 public class Shop {
@@ -43,6 +47,10 @@ public class Shop {
   private final static JsonMapper MAPPER = JsonMapper.builder()
       .enable(SerializationFeature.INDENT_OUTPUT)
       .build();
+
+  private final static List<DiscountTier> DISCOUNT_TIERS = List.of(
+      new DiscountTier(new BigDecimal("5000"), new BigDecimal("10"))
+  );
 
   static void main() {
     ProductRepository productRepository;
@@ -63,8 +71,10 @@ public class Shop {
     ProductService productService = new ProductServiceImpl(productRepository);
     InventoryService inventoryService = new InventoryServiceImpl(productRepository);
     UserService userService = new UserServiceImpl(userRepository);
-    CartService cartService = new CartServiceImpl(cartRepository, productRepository);
-    OrderService orderService = new OrderServiceImpl(orderRepository, userRepository, cartRepository, inventoryService, Clock.systemUTC());
+    DiscountPolicy discountPolicy = new TieredDiscountPolicy(DISCOUNT_TIERS);
+    CartService cartService = new CartServiceImpl(cartRepository, productRepository, discountPolicy);
+    OrderService orderService = new OrderServiceImpl(
+        orderRepository, userRepository, cartRepository, inventoryService, discountPolicy, Clock.systemUTC());
 
     Session session = new Session();
 
