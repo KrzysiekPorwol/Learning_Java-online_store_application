@@ -59,18 +59,30 @@ New discounts are easy to add: each one is a single `DiscountTier` (threshold an
 
 ## How to run
 
+**Option 1: download the app**
+
+You only need Java 25. [Download `online-store.jar` from Releases](https://github.com/KrzysiekPorwol/Learning_Java-online_store_application/releases/latest), open a terminal in the folder with the file and run:
+
+```bash
+java -jar online-store.jar
+```
+
+It's a console app, so it has to be started from a terminal — double-clicking the file won't open a window.
+
+**Option 2: build from source**
+
 You need Java 25 and Maven.
 
 ```bash
 git clone https://github.com/KrzysiekPorwol/Learning_Java-online_store_application.git
 cd Learning_Java-online_store_application
-mvn compile
-java -cp "target/classes:$(mvn -q dependency:build-classpath -Dmdep.outputFile=/dev/stdout)" shop.Shop
+mvn package
+java -jar target/online-store.jar
 ```
 
-The easiest way, also on Windows, is to open the project in IntelliJ IDEA (it's recognized as a Maven project) and run the `Shop` class.
+You can also open the project in IntelliJ IDEA (it's recognized as a Maven project) and run the `Shop` class.
 
-On the first run the app creates the `data/` folder with a few sample products and an admin account. There are no passwords, you log in with just an email:
+On the first run the app creates a `data/` folder (in the folder you started it from) with a few sample products and an admin account. There are no passwords, you log in with just an email:
 
 - **admin:** `admin@gmail.com`
 - **customer:** register your own account from the menu
@@ -144,18 +156,30 @@ Nowy rabat łatwo dodać: to jeden `DiscountTier` (próg i procent) na liście w
 
 ## Uruchomienie
 
+**Opcja 1: pobranie aplikacji**
+
+Wystarczy Java 25. [Pobierz `online-store.jar` z zakładki Releases](https://github.com/KrzysiekPorwol/Learning_Java-online_store_application/releases/latest), otwórz terminal w folderze z plikiem i uruchom:
+
+```bash
+java -jar online-store.jar
+```
+
+To aplikacja konsolowa, więc trzeba ją uruchomić z terminala — dwuklik na pliku nie otworzy okna.
+
+**Opcja 2: zbudowanie ze źródeł**
+
 Potrzebujesz Javy 25 i Mavena.
 
 ```bash
 git clone https://github.com/KrzysiekPorwol/Learning_Java-online_store_application.git
 cd Learning_Java-online_store_application
-mvn compile
-java -cp "target/classes:$(mvn -q dependency:build-classpath -Dmdep.outputFile=/dev/stdout)" shop.Shop
+mvn package
+java -jar target/online-store.jar
 ```
 
-Najprościej, także na Windowsie, otworzyć projekt w IntelliJ IDEA (zostanie rozpoznany jako projekt Mavena) i uruchomić klasę `Shop`.
+Możesz też otworzyć projekt w IntelliJ IDEA (zostanie rozpoznany jako projekt Mavena) i uruchomić klasę `Shop`.
 
-Przy pierwszym uruchomieniu aplikacja tworzy folder `data/` z kilkoma przykładowymi produktami i kontem administratora. Haseł nie ma, logujesz się samym adresem e-mail:
+Przy pierwszym uruchomieniu aplikacja tworzy folder `data/` (tam, skąd ją uruchomisz) z kilkoma przykładowymi produktami i kontem administratora. Haseł nie ma, logujesz się samym adresem e-mail:
 
 - **administrator:** `admin@gmail.com`
 - **klient:** zarejestruj własne konto z menu
