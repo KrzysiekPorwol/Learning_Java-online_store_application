@@ -24,3 +24,7 @@ out/
 
 # macOS
 .DS_Store
+
+/docs/
+
+/data/
