@@ -13,9 +13,11 @@ import shop.mapper.OrderMapper;
 import shop.repository.cartRepository.CartRepository;
 import shop.repository.orderRepository.OrderRepository;
 import shop.repository.userRepository.UserRepository;
+import shop.service.discount.DiscountPolicy;
 import shop.service.orderService.OrderService;
 import shop.service.productService.InventoryService;
 
+import java.math.BigDecimal;
 import java.time.Clock;
 import java.time.Instant;
 import java.util.List;
@@ -28,6 +30,7 @@ public class OrderServiceImpl implements OrderService {
   private final UserRepository userRepository;
   private final CartRepository cartRepository;
   private final InventoryService inventoryService;
+  private final DiscountPolicy discountPolicy;
   private final Clock clock;
 
   @Override
@@ -39,7 +42,9 @@ public class OrderServiceImpl implements OrderService {
     }
 
     List<OrderLine> orderLines = cart.getCartItems().stream().map(OrderLine::from).toList();
-    Order order = Order.of(email, user.getName(), user.getAddress(), orderLines, Instant.now(clock));
+    BigDecimal subtotal = cart.total();
+    BigDecimal totalPrice = subtotal.subtract(discountPolicy.discountFor(subtotal));
+    Order order = Order.of(email, user.getName(), user.getAddress(), orderLines, totalPrice, Instant.now(clock));
 
     inventoryService.reserve(orderLines);
     orderRepository.save(order);

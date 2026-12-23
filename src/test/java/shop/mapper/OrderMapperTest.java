@@ -22,7 +22,8 @@ class OrderMapperTest {
       new OrderLine(1L, "Dell", "CPU - i7 | RAM - 32 GB", new BigDecimal("5300"), 2);
 
   private final Order order =
-      Order.of("krzysztof@x.pl", "Krzysztof Ibisz", new Address("Radlin", "Sosnowa"), List.of(LINE), PLACED_AT);
+      Order.of("krzysztof@x.pl", "Krzysztof Ibisz", new Address("Radlin", "Sosnowa"), List.of(LINE),
+          new BigDecimal("9540"), PLACED_AT);
 
   @Test
   void shouldMapAllFields() {
@@ -31,7 +32,7 @@ class OrderMapperTest {
     assertAll(
         () -> assertThat(dto.userName()).isEqualTo("Krzysztof Ibisz"),
         () -> assertThat(dto.items()).containsExactly(LINE),
-        () -> assertThat(dto.totalPrice()).isEqualByComparingTo("10600"),
+        () -> assertThat(dto.totalPrice()).isEqualByComparingTo("9540"),
         () -> assertThat(dto.status()).isEqualTo(Status.NEW),
         () -> assertThat(dto.placedAt()).isEqualTo(PLACED_AT)
     );

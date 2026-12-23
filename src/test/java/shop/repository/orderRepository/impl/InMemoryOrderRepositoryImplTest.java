@@ -84,7 +84,7 @@ class InMemoryOrderRepositoryImplTest {
   private static Order orderOf(String email) {
     OrderLine line = new OrderLine(1L, "Dell", "CPU - i7 | RAM - 32 GB", new BigDecimal("5300"), 1);
     return Order.of(email, "Krzysztof Ibisz", new Address("Radlin", "Sosnowa"), List.of(line),
-        Instant.parse("2026-12-16T10:00:00Z"));
+        new BigDecimal("4770"), Instant.parse("2026-12-16T10:00:00Z"));
   }
 
   @Test
