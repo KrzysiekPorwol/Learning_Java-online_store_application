@@ -38,7 +38,7 @@ class CartMapperTest {
   void shouldMapItemWithLineTotalAndConfigurationDescription() {
     cart.addProduct(CartItem.of(laptop, I7_CONFIGURATION, 2));
 
-    CartDto dto = CartMapper.toDto(cart);
+    CartDto dto = CartMapper.toDto(cart, BigDecimal.ZERO);
 
     assertThat(dto.items()).hasSize(1);
     CartItemDto item = dto.items().getFirst();
@@ -52,17 +52,19 @@ class CartMapperTest {
   }
 
   @Test
-  void shouldMapTotalOfAllItems() {
+  void shouldMapSubtotalDiscountAndTotal() {
     Product phone = Smartphone.of("Samsung", new BigDecimal("2000"), 5);
     phone.assignId(2L);
     cart.addProduct(CartItem.of(laptop, I7_CONFIGURATION, 2));
     cart.addProduct(CartItem.of(phone, new SmartphoneConfiguration(Color.BLACK, BatteryCapacity.NORMAL, Set.of()), 1));
 
-    CartDto dto = CartMapper.toDto(cart);
+    CartDto dto = CartMapper.toDto(cart, new BigDecimal("480"));
 
     assertAll(
         () -> assertThat(dto.items()).hasSize(2),
-        () -> assertThat(dto.total()).isEqualByComparingTo("4800")
+        () -> assertThat(dto.subtotal()).isEqualByComparingTo("4800"),
+        () -> assertThat(dto.discount()).isEqualByComparingTo("480"),
+        () -> assertThat(dto.total()).isEqualByComparingTo("4320")
     );
   }
 }

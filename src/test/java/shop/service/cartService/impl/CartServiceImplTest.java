@@ -22,6 +22,7 @@ import shop.exception.OutOfStockException;
 import shop.exception.ProductNotFoundException;
 import shop.repository.cartRepository.CartRepository;
 import shop.repository.productRepository.ProductRepository;
+import shop.service.discount.DiscountPolicy;
 
 import java.math.BigDecimal;
 import java.util.Optional;
@@ -48,6 +49,8 @@ class CartServiceImplTest {
   CartRepository cartRepository;
   @Mock
   ProductRepository productRepository;
+  @Mock
+  DiscountPolicy discountPolicy;
 
   @Captor
   ArgumentCaptor<Cart> cartCaptor;
@@ -141,8 +144,25 @@ class CartServiceImplTest {
   }
 
   @Test
+  void shouldShowDiscountForCartTotal() {
+    Cart cart = new Cart();
+    cart.addProduct(CartItem.of(laptop, I7_CONFIGURATION, 4));
+    when(cartRepository.findByEmail(EMAIL)).thenReturn(Optional.of(cart));
+    when(discountPolicy.discountFor(new BigDecimal("5600"))).thenReturn(new BigDecimal("560.00"));
+
+    CartDto cartDto = cartService.findByEmail(EMAIL);
+
+    assertAll(
+        () -> assertThat(cartDto.subtotal()).isEqualByComparingTo("5600"),
+        () -> assertThat(cartDto.discount()).isEqualByComparingTo("560"),
+        () -> assertThat(cartDto.total()).isEqualByComparingTo("5040")
+    );
+  }
+
+  @Test
   void shouldReturnEmptyCartWhenUserHasNoCart() {
     when(cartRepository.findByEmail(EMAIL)).thenReturn(Optional.empty());
+    when(discountPolicy.discountFor(BigDecimal.ZERO)).thenReturn(BigDecimal.ZERO);
 
     CartDto cartDto = cartService.findByEmail(EMAIL);
 

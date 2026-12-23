@@ -12,17 +12,19 @@ import shop.mapper.CartMapper;
 import shop.repository.cartRepository.CartRepository;
 import shop.repository.productRepository.ProductRepository;
 import shop.service.cartService.CartService;
+import shop.service.discount.DiscountPolicy;
 
 @RequiredArgsConstructor
 public class CartServiceImpl implements CartService {
 
   private final CartRepository cartRepository;
   private final ProductRepository productRepository;
+  private final DiscountPolicy discountPolicy;
 
   @Override
   public CartDto findByEmail(String email) {
     Cart cart = cartRepository.findByEmail(email).orElseGet(Cart::new);
-    return CartMapper.toDto(cart);
+    return CartMapper.toDto(cart, discountPolicy.discountFor(cart.total()));
   }
 
   @Override

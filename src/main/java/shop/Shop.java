@@ -71,8 +71,8 @@ public class Shop {
     ProductService productService = new ProductServiceImpl(productRepository);
     InventoryService inventoryService = new InventoryServiceImpl(productRepository);
     UserService userService = new UserServiceImpl(userRepository);
-    CartService cartService = new CartServiceImpl(cartRepository, productRepository);
     DiscountPolicy discountPolicy = new TieredDiscountPolicy(DISCOUNT_TIERS);
+    CartService cartService = new CartServiceImpl(cartRepository, productRepository, discountPolicy);
     OrderService orderService = new OrderServiceImpl(
         orderRepository, userRepository, cartRepository, inventoryService, discountPolicy, Clock.systemUTC());
 
